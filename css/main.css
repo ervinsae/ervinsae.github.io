@@ -1219,7 +1219,7 @@ pre code {
   vertical-align: middle;
 }
 .links-of-author a::before {
-  background: #abff13;
+  background: #e0a19d;
   display: inline-block;
   margin-right: 3px;
   transform: translateY(-2px);
@@ -2721,6 +2721,10 @@ header.header {
     margin-top: 24px;
   }
 }
+.pagination,
+.footer-inner {
+  text-align: center;
+}
 .main-inner.posts-expand {
   padding-top: 24px;
 }
@@ -2798,7 +2802,9 @@ header.header {
 .footer-inner:has(> .wordcount + .busuanzi-count) {
   flex-flow: row wrap;
   align-items: baseline;
-  column-gap: 0.8em;
+}
+.footer-inner:has(> .wordcount + .busuanzi-count) > .busuanzi-count .post-meta-item {
+  margin-inline-start: 0.8em;
 }
 .footer-inner:has(> .wordcount + .busuanzi-count) > :not(.wordcount):not(.busuanzi-count) {
   flex: 0 0 100%;
