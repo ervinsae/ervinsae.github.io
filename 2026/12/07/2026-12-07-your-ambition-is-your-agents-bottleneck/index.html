@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css?v=1c1d7828bc7c">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"ervinsae.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":false,"version":"8.29.0","exturl":false,"sidebar":{"position":"right","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="当实现变便宜，团队的瓶颈就转向验证、决策和止损。Addy Osmani 从工厂电气化谈起，讨论如何让 AI 智能体承担更大的任务。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="你的野心，才是 AI 智能体的瓶颈">
+<meta property="og:url" content="https://ervinsae.github.io/2026/12/07/2026-12-07-your-ambition-is-your-agents-bottleneck/index.html">
+<meta property="og:site_name" content="Ervin">
+<meta property="og:description" content="当实现变便宜，团队的瓶颈就转向验证、决策和止损。Addy Osmani 从工厂电气化谈起，讨论如何让 AI 智能体承担更大的任务。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-07T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-07T01:50:20.395Z">
+<meta property="article:author" content="Ervin Zhang">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="Agent">
+<meta property="article:tag" content="产品实验">
+<meta property="article:tag" content="工程效率">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://ervinsae.github.io/2026/12/07/2026-12-07-your-ambition-is-your-agents-bottleneck/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://ervinsae.github.io/2026/12/07/2026-12-07-your-ambition-is-your-agents-bottleneck/","path":"2026/12/07/2026-12-07-your-ambition-is-your-agents-bottleneck/","title":"你的野心，才是 AI 智能体的瓶颈"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>你的野心，才是 AI 智能体的瓶颈 | Ervin</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+  <script src="/js/third-party/fancybox.js" defer></script>
+
+
+
+  
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Ervin" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Ervin</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">真正的强者是认清了生活的本质，并且去热爱他的人。</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A6%81%E7%82%B9"><span class="nav-number">1.</span> <span class="nav-text">要点</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%AD%A3%E6%96%87"><span class="nav-number">2.</span> <span class="nav-text">正文</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Ervin Zhang"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">Ervin Zhang</p>
+  <div class="site-description" itemprop="description">stay hungry, stay foolish</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">103</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">4</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">92</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/ervinsae" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;ervinsae" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:ervinsae@gmail.com" title="E-Mail → mailto:ervinsae@gmail.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://twitter.com/ervinsae" title="Twitter → https:&#x2F;&#x2F;twitter.com&#x2F;ervinsae" rel="noopener me" target="_blank"><i class="fab fa-twitter fa-fw"></i>Twitter</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://ervinsae.github.io/2026/12/07/2026-12-07-your-ambition-is-your-agents-bottleneck/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="Ervin Zhang">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Ervin">
+      <meta itemprop="description" content="stay hungry, stay foolish">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="你的野心，才是 AI 智能体的瓶颈 | Ervin">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          你的野心，才是 AI 智能体的瓶颈
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-07 00:00:00" itemprop="dateCreated datePublished" datetime="2026-12-07T00:00:00+00:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF/" itemprop="url" rel="index"><span itemprop="name">技术</span></a>
+        </span>
+    </span>
+
+  
+  <div class="post-cover post-cover-detail">
+      <img class="post-cover-image" src="/images/covers/your-ambition-is-your-agents-bottleneck.webp" alt="你的野心，才是 AI 智能体的瓶颈" itemprop="image">
+  </div>
+
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-word"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>9.2k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>8 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>原作者为 Addy Osmani。本文收录中文译稿，正文中的第一人称指原作者。<a target="_blank" rel="noopener" href="https://x.com/addyosmani/status/2128026328871952420">英文原文《Your Ambition is your Agent’s Bottleneck》</a></p>
+</blockquote>
+<h2 id="要点"><a href="#要点" class="headerlink" title="要点"></a>要点</h2><ul>
+<li>真正的瓶颈是你的野心，而非 Agent 的能力：大多数团队只是用 AI Agent 来给旧流程提速（例如把 90 天缩成 30 天），就像当年工厂把蒸汽机换成电动机却保留旧的传动轴布局一样，生产力提升有限。你给 Agent 分配的任务规模，决定了你能发现它能力上限的高度。</li>
+<li>要突破“双重保守估计”：不仅人类习惯按过去手写代码的经验估算工期，大模型也从人类文本中继承了保守的工期和范围估算。把目标设定得比“合理”更大胆（10 倍甚至 100 倍），并给出护栏和明确的完成标准（Definition of Done），往往会收获惊喜。</li>
+<li>构建变便宜了，劣质产出（Slop）也随之规模化：当“做出来”的成本趋近于零，瓶颈就转移到了验证（Verify）、决策（Decide）和砍掉（Kill）三个环节。没有验收标准的“10 倍产出”只是在制造垃圾或未上线的“库存”。</li>
+<li>用乘数思维重构产品与研发流程：<ul>
+<li>清理 Backlog：用自动化验证消化掉大量常规任务，把人类判断力留给最关键的少数事项。</li>
+<li>用 20 次实验代替 1 次争论：用可运行的原型、内部试用（Dogfood）、5 人用户测试和漏斗验证替代漫长的评审会。</li>
+<li>低成本试错但严格控制维护成本：“代码很便宜，但承诺很贵。”上线实验功能前先定好指标和强制下线日期（Kill Date），并鼓励及时止损。</li>
+<li>100 倍视角：用“如果今天有一家 AI 原生初创公司来颠覆我们，他们会造什么”来审视新产品与新业务机会。</li>
+</ul>
+</li>
+<li>可落地的推进方法：盯紧三个指标——回滚率（验证质量的“劣质产出晴雨表”）、从获得证据到做决定的时间、未达标实验的按时砍掉比例；在仓库中维护 IMPOSSIBLE.md 记录 Agent 失败的案例并随模型迭代重测；把现有项目工期除以 30 倒推瓶颈，先补齐验证机制，再放手让 Agent 挑战更大的目标。</li>
+</ul>
+<!--more-->
+
+<h2 id="正文"><a href="#正文" class="headerlink" title="正文"></a>正文</h2><p>用今天的模型，实现比你当前目标宏大 10 到 100 倍的版本，可能比你想象的更容易。 真正拖住你的往往是你自己。因为你不仅要克服自己对能力的预判，还要克服模型对自己能力的预判。一旦突破这两层限制，你很少会卡在“模型能不能把活干完”上；你会卡在“验证结果、做出决策、或者砍掉它”这些环节。因此，这篇文章主要讨论的就是这些。</p>
+<p>大约从 1900 年开始，美国工厂陆续把蒸汽机换成电动机。但很多工厂依然保留了旧厂房的布局——贯穿整栋楼的传动主轴和皮带，以及为了让每台机器靠近主轴而设计的多层建筑结构。结果生产率并没有太大变化！</p>
+<p>直到 20 世纪 20 年代，工厂才普遍开始围绕电动机重新设计（每台机器配一个独立电机）、改为单层建筑，并按照实际工作流来规划布局。经济史学家 Paul David 在 1990 年的论文《发电机与计算机》（The Dynamo and the Computer）中，就用这个例子来解释为什么计算机在当时也迟迟没有体现在生产率统计数据里。</p>
+<p>如果你把新发动机装进旧引擎所在的同一栋建筑里，你得到的依然是过去的结果。</p>
+<p>大家通常把这看作是流程问题。David 的解释部分出于经济学原因：当时推倒重盖一座还能正常运转的工厂往往不划算。厂主们并不傻。但我认为，这里面有一个关于“勇气”的教训值得我们吸取——因为今天尝试一种全新设计的成本，远远低于重建一座工厂。只是，“仅仅替换发动机”依然让人觉得是最稳妥的选择，而“彻底重构设计”依然让人觉得不切实际。</p>
+<p>每周我都能看到团队在用 Agent 时犯同样的错：“我们能提速 3 倍，这事原本要 90 天，现在 30 天就能做完。”他们保留了完全相同的计划、完全相同的三个功能，只是做得更快了。他们给 Agent 派发跟实习生一样的小任务，然后根据它在这些小任务上的表现来评判它。</p>
+<p>执掌 Alphabet 登月工厂 X 的 Astro Teller 多年来一直在说：实现 10 倍的改进往往比实现 10% 的改进更容易。10% 的改进是在原有框架内打转，而 10 倍的改进需要一套全新的框架。曾经，这只是少数登月团队的建议；如今，它已成为任何产品团队的常态。所以这篇文章想直白地说一句：在使用 Agent 时，请比你觉得“合理”的程度更大胆一些。很多时候，用今天的模型就能做出你目标的 10 倍或 100 倍版本，只是你和模型都以为这行不通。接下来我们会探讨为什么会这样，以及你需要建立什么机制来确保它不会沦为规模化的劣质产出（Slop）。</p>
+<p>如今实现 10 倍产出很容易，但我认为现在的目标应该是“10 倍经过验证的产出”。我说的验证，是指做好三件事：确认工作结果是正确的、决定它是否值得发布、以及在不值得时果断砍掉它。（推荐阅读同事 Felix Rieseberg 的文章：<a target="_blank" rel="noopener" href="https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/">《如何更有野心：人类与模型协作指南》</a>）</p>
+<p>我见过几十次这样的模式：有人让 Agent 做一个很小、无害且边界清晰的任务。Agent 做得不错，于是他们感觉很好，接着又让它做另一个小而无害的任务。六个月后，他们对 Agent 的评价是：“适合干点小活。”你的 Agent 之所以“只适合干小活”，只是因为你一直只让它干小活。</p>
+<p>我们往往因为对任务缺乏野心，亲手束缚住了自己的 Agent。我们交给 Agent 的任务，就是我们能发现它能力上限的天花板。 如果我们只要求它做小事，就永远发现不了它构建更宏大功能或产品的能力。如果我们不去尝试发掘这种能力，它看起来就像是不存在一样。</p>
+<p>试着把你的 Agent 当成超级智能。你不需要真的相信它是，只要按“超级智能版”的方式去给它派任务就行。只要你假设它们拥有超级智能（不管你信不信），它们能完成的事情十有八九会让你大吃一惊。</p>
+<p>另一个需要注意的问题是模型自己的估算。模型是从人类身上学到“工作是什么样”的，所以很多时候它们只是在复述人类记忆里“一件事要花多长时间”。同样的继承效应也让模型在评估任务范围时显得很保守。有时候这种谨慎是聪明的，但更多时候，这只是当年写下训练语料的谨慎人类留下的条件反射。你应该把模型推向比它自己声称能做到的更远的地方。</p>
+<p>所以，你需要突破两重预估：你自己的，以及模型的。给 Agent 一个更大的目标、明确的护栏（Guardrails）和清晰的完成标准（Definition of Done）。不要把每一步都写死，让一套经过深思熟虑的检查机制来帮助做判断。</p>
+<p>这件事存在一种令人尴尬的对称性：任何能降低“把事情做对”成本的因素，也会同时降低“把事情做错”的成本——甚至降得更多，因为根本没人在做验证。有充分的证据表明，如今制造劣质产出的成本比两年前低了 1000 倍。</p>
+<p>野心决定了你要瞄准的目标，而验证则帮助 Agent 知道自己离目标有多近。</p>
+<p>事实上，这种事我们在历史上见过。古腾堡印刷术发明几十年后，印书变得很便宜；但几乎在同一时间，批量制造“自信的胡说八道”也变得同样便宜。又过了几个世纪，人类才建立起一套验证好书的基础设施（编辑、值得信赖的出版商，最终发展出同行评审的科学出版体系）——瓶颈就这样从“生产”转移到了“验证”。</p>
+<p>对产品团队来说，验证远不止“测试通过”这么简单。</p>
+<p>我听到的很多“AI 只会生成垃圾代码”的抱怨，其实来自那些根本没有定义清楚什么是“好”的组织——因为没有标准可以对照检查，模型只能靠猜。</p>
+<p>如果一个 Agent 帮你写了五十个看起来像模像样的功能，这周五你能把其中多少个真正发布到生产环境，并拍着胸脯说“这就是我的产品，我为它负责”？肯定不是五十个。那个能发出去的数字，才是你真正的交付速度。</p>
+<p>当别人问我如何变得更有野心时，我通常会让他们选一个乘数。不是作为一句空洞的口号，而是作为一个问题：如果做这件事的成本便宜 2 倍、5 倍、10 倍或 100 倍，我会怎么做？使用乘数的好处在于，不同的倍数会在不同的地方撞上瓶颈。</p>
+<p>你不可能靠把 2 倍的做法简单翻倍来达到 5 倍。你必须改变点什么。而那个“需要改变的东西”，恰恰指明了真正的瓶颈在哪里。</p>
+<p>（此处作者配有一张阶梯对照表，并将瓶颈列视为未来几年软件工程的演进路线图：其中 2 倍对应“用更快的速度做同样的事”，即 Felix 所说的“速度 Speed”；100 倍对应“提出完全不同的问题”，接近他所说的“射程 Range”。）</p>
+<p>每增加一个零，就意味着要去狩猎一个新的瓶颈。所谓野心，就是养成寻找瓶颈的习惯。</p>
+<p>关于这个阶梯，有几点核心结论：</p>
+<ul>
+<li>我聊过的大多数人其实处于 2x，却以为自己在 10x。 这不是批评，2x 是真实且重要的起点，所有人都是从这里开始的。但如果一个团队明明在 2x 却以为自己在 10x，他们就永远不会去建设 10x 所需的验证体系，最后只会得出“AI 只会制造垃圾”的结论。</li>
+<li>从你能验证的最难版本开始。 你可以跳过中间的台阶，但绝不能跳过检查。一个直接同时跑二十个实验、却没有协调机制的团队，会被协调问题吞噬；一个直接冲向 10x、却没有自动化验证的团队，会被代码评审（Review）问题压垮。</li>
+<li>最上面两层属于产品世界。 2x 和 5x 只是多了一双更快的手。到了 10x，产品规划会改变；到了 100x，整个公司都会改变。这是一个产品问题，而不仅仅是工程问题。</li>
+</ul>
+<p>当人们谈论“有野心的目标”时，通常只是指给旧工期打个“体面的折扣”。“有了 AI，我们 30 天就能做完，不用 90 天。”大家纷纷点头。这听起来很有干劲，但本质上只是在“人类手写代码”的模式下提速 3 倍，却没人追问：为什么不能三天做完？</p>
+<p>工期估算本质上是对过去的回忆。你听过的所有关于“某件事要花多久”的说法，都源于过去需要多少个 Sprint 才能做完类似事情的故事，而那些故事又建立在“人类打字需要多长时间”的基础上。当实现成本大幅下降时，你的估算并不会自动更新，只是被机械地打了个折。</p>
+<p>这里有一个可以套用在任何单个工期估算上的练习：把估算时间除以 30——三个月变成三天，三周变成明天。不要把它当成死命令或承诺，而是问自己：“要怎么才能在（那个日期）前做成这件事？” 把所有答案写下来，你会发现它们主要落入三类：</p>
+<p>（1）原本因为开发慢才存在的流程；（2）缺失的验证手段；（3）真正卡住的外部&#x2F;现实约束。</p>
+<p>举个非常枯燥的例子：为企业客户接入单点登录（SSO）。这个项目原本排期是一个季度。除以 30 之后，你会发现开发本身根本不是瓶颈——Agent 一天就能对着测试用的身份提供商（IdP）跑通一个可用的集成。真正的约束在于安全审查，以及与企业客户 IT 管理员的协调。这些事情你今天就可以启动。而所谓“假定的约束”，是一套原本为“无法快速做原型”的功能而设计的两轮设计文档评审流程。真正缺失的验证，则是针对真实 IdP 沙箱环境的自动化测试。最后这事可能需要两周而不是三天，但绝不需要一个季度——而且现在你清楚地知道原因了。</p>
+<p>帝国大厦只花了大约十三个月就建成了，它的钢结构甚至每周能往上盖好几层。这并不是靠什么超人般的工程奇迹，而是因为整个项目从头到尾就是为了“速度”而设计的：材料精准定时运抵现场，构件预先切割好以便快速组装，各工种紧密协调，工人不需要互相等待。速度是计划本身的属性，而不是人的属性。</p>
+<p>有两点提醒：第一，别把这当成对外承诺，它是一次实验。你可以私下里悄悄试着做一次“明天就能交”的版本。至少它能帮你看清那三周的工作量到底耗在哪里——这比大多数工期估算都有价值得多。第二，记住速度之所以重要，是因为它背后的意义。如果你能用一天而不是一个月上线，你就多出了整整一个月面对真实用户的时间，而不是花一个月坐在那里空想。</p>
+<p>速度本身不是目的。它让你更快拿到证据，从而更快决定该保留什么、砍掉什么。</p>
+<p>所有产品团队都有一个 Backlog（待办事项列表）。它是经过明确定义、估算并达成一致的优先级清单。换句话说，你的 Backlog 是一堆“你们已经认定值得做、但后来没做”的事情。过去没做是因为产能不够，而现在产能已经变了。</p>
+<p>与其问“接下来我们能做哪三件事？”，不如问一个更有野心的问题：“如果要在下个月把 Backlog 里排名前五十的事项全部上线，需要满足什么条件？” 一旦你认真思考这个问题，就会发现挡在前面的根本不是“写代码”，而是五十次代码评审、模糊的需求描述（比如“优化新手引导”）、互相冲突的要求，以及根本消化不了五十个改动的客户。</p>
+<p>试着不仅按优先级，也按风险和可验证性来重新组织你的 Backlog。</p>
+<p>Backlog 里有大量事项都属于低风险、易验证的那一类。团队常常好几年都不碰它们，因为觉得太小了，不值得专门放进 Sprint 规划里。很多公司会用一年一度的“修复周（Fixit Week）”来补课。但有了 Agent 和良好的验证机制，你可以把这件事变成每天晚上的日常习惯。重点不在于为了刷数字而硬发 50 个功能，而是让可靠的自动化验证去扛起那 45 个常规事项，把人类的判断力留给真正需要它的那 5 个。</p>
+<p>我们都经历过这样的场景：开会决定新的新手引导（Onboarding）交互方案，手头有三个备选想法。设计师画了两套线框图，某位资深领导对第三种方案深信不疑。经过三周的四场会议，大家终于决定上线其中一种。接着花一整个 Sprint 把它做出来，而我们永远不会知道另外两个想法是不是其实更好。</p>
+<p>当做一个方案需要一整个 Sprint 时，这种决策模式是合理的；但当做出来只需要一个下午时，这就显得很不合理了。当构建时间小于开会时间时，就别开会了。</p>
+<p>曾在亚马逊和微软负责个性化业务的 Ronny Kohavi 说过一个令人尴尬的事实：亚马逊测试过的改动中，超过一半并没有撬动他们原本想提升的指标——而且这些还是已经通过了优先级筛选的改动。Booking.com 把这种谦卑融入了产品文化，用他们工程师的话说，任何时候他们线上都同时跑着上千个测试。</p>
+<p>但我们并不都是 Booking.com。在过去，这个理由足够用来搪塞了。而现在构建时间不再是瓶颈，唯一站得住脚的反对意见是：“但你可能没有足够的流量同时跑二十个 A&#x2F;B 测试。”确实如此。那就别硬跑。你可以用漏斗的方式来测试，在每个阶段使用成本更低的验证手段：</p>
+<ul>
+<li>做出十个真实原型，而不是线框图。 它们应该是真正的代码，有可交互的界面、真实的后端交互，跑在沙箱里。</li>
+<li>把这十个原型全部内部试用（Dogfood）一天。 很可能你会直接淘汰掉其中五个，而且淘汰的原因往往是你在看线框图时根本想不到的。</li>
+<li>对剩下的方案各做五次真实用户测试。 Jakob Nielsen 那句经典名言——测试五个用户就能发现绝大多数可用性问题——依然成立（尽管他更强调低成本迭代，而不只是“五”这个数字本身）。</li>
+<li>对最后剩下的两三个方案，做假门测试（Fake-door）或小群组测试，追踪早期指标。</li>
+<li>用你现有的流量，把最后一个胜出方案和当前线上版本做 A&#x2F;B 测试。</li>
+</ul>
+<p>大多数想法会在漏斗顶部——也就是内部试用和五人用户测试阶段——就被筛掉。你不再只是一个写需求文档（Spec）的人，你在设计测试漏斗、设定阈值和成功标准。原型本身就是你的 Spec，实验学习日志就是你的 PRD。</p>
+<p>产品团队常常有一张“未来可能会做”的功能清单：我们要不要开放公共 API？要不要做个移动端 App？三个竞争对手都做了 Slack 集成，我们要不要也做一个？</p>
+<p>这些想法在规划文档里一躺就是几个月甚至几年。过去，“探索的成本”几乎等于“承诺投入的成本”，所以我们只能靠争论和类比来做决定：“竞品 X 做了这个，所以我们也该做。”这是类比，不是数据。但现在，探索的成本几乎为零：直接做出一个还算像样的猜测版本，加上功能开关（Feature Flag），拿给提过需求的用户看，一周后你就知道答案了。</p>
+<p>构建成本低，意味着“知道答案”的成本也低。</p>
+<p>不过，这里有一个非常现实的反驳，以及对反驳的回应：构建便宜，不代表维护便宜。 你每多做一个功能，就会增加客服工单量、文档维护量、边缘情况（Edge Cases）、安全暴露面，以及又一个用户根本不会去点的按钮。一个产品很少因为“造起来太贵”而死，但经常因为“维护起来太贵”而拖垮。这意味着，任何组织如果只要便宜就什么都造，很快就会留下一堆功能、一团混乱，和一个连自己都看不懂的产品。</p>
+<p>代码很便宜，但承诺很贵。</p>
+<p>下面是一套明确区分“为了学习而构建”和“为了长期维护而构建”的方法：</p>
+<ul>
+<li>把指标定在前面：比如“如果上线 30 天后，有 15% 的需求提出者在每周活跃使用它，我们就保留。”在发布前就把这个指标写下来，标上日期。</li>
+<li>定好下线日（Kill Date）：比如“如果在某年某月某日之前没达到保留标准，就砍掉。”而且默认就是会砍掉。只要提前规划好，砍掉一个功能的成本同样很低。</li>
+<li>最小化爆炸半径：做好标记，只放给特定用户群，明确打上“实验性（Experimental）”标签。</li>
+<li>庆祝“砍掉”这件事：Astro Teller 的 X 实验室以激励员工亲手尽早砍掉自己的想法而闻名，这与大多数公司私下里对项目被砍皱眉头的文化截然相反。如果砍掉一个失败想法会影响职业发展，那根本不会有人真正去做实验。</li>
+</ul>
+<p>1985 年，英特尔（Intel）深陷泥潭。他们赖以起家的核心业务——存储芯片市场——正在沦为大宗商品，陷入了无利可图的死亡螺旋。于是 Andy Grove 问了 Gordon Moore 那个如今已成管理学传奇的问题：“如果我们两个被解雇了，董事会请来一位新 CEO，他会怎么做？”Moore 毫不犹豫地回答：“他会退出存储芯片业务。”Grove 接着说：“那我们为什么不直接从办公桌站起来，走出这间屋子，再重新走进来，自己把这件事做了呢？”</p>
+<p>英特尔就这样转型成了一家微处理器公司。这就是 100 倍的问题：如果今天有一支新团队在你的市场里从零开始，他们会做出什么？ 不是再加一个功能，而是一个全新的产品。</p>
+<p>看看那些其实潜藏着产品机会的内部工具（Slack 最初是一家失败游戏工作室的内部聊天工具，Basecamp 最初是一家网页设计公司的内部项目管理工具），也看看你的客户为了绕过你的产品限制而在做的那些“变通方案（Workaround）”：每周一手动导出的 CSV、用 Zapier 拼起来的自动化、或者专门让实习生在你的产品和另一个系统之间手动倒腾数据。每一个变通方案，都是一个别人迫切需要的半成品。</p>
+<p>再看看那些可能会把你挤出市场的初创公司。想象你今天就是一家初创公司，你会怎么去路演一个“能把现在的你干掉”的公司？想象这家初创公司团队很小，并且把 AI Agent 深度融入了核心架构。现在想象一下，这家公司最初的原型会是什么样子——不是一份战略 PPT，而是由一两名工程师花几周时间写出来的一段可运行代码。拿那个原型去和你们现有的产品正面碰撞，看看你能学到什么。如果你发现别人确实能做出更好的产品，那这就是你今年学到的最重要的一课。自己亲手知道这件事，总比眼睁睁看着别人开新品发布会要强得多。在别人取代你之前，先造出那个能取代你的公司。</p>
+<p>当然，你不能在这里自欺欺人。真正昂贵的部分依然需要苦功夫：渠道分发、用户信任、销售、客户支持，以及成千上万个“决定不做什么”的判断。写代码从来都不是唯一的难点，只是现在它在难点里的占比小了很多。如今，你不需要先去融资或者单独拉起一个事业部，就能验证一个新想法到底值不值得投入那些昂贵的资源。</p>
+<p>随着构建成本越来越低，约束条件转移到了：验证工作成果、决定什么值得发布、以及砍掉不值得的部分。Agent 可以在这三件事上提供帮助，但最终的判断权依然在人手里。这就回到了文章开头的工厂车间：把新电机转起来，却不去调整车间布局，你就会撞上下面这些墙：</p>
+<p>精益制造里对“做完了但还没发出去的东西”有个很贴切的词，叫“库存（Inventory）”。把东西做出来堆在那里、哪儿也不去、直到过期，可不是什么好事。很多沿着这条路往前冲的团队很快会发现，自己其实在经营一座仓库。</p>
+<p>而我思考最多的是最后一点——“砍掉”。在过去构建成本高昂的时代，资源的稀缺性替我们做了很多决策。我们没把所有想法都做出来，是因为客观条件不允许。现在我们不能再依赖稀缺性了，我们必须找到新的方式来强制执行纪律，而这些纪律的根源，都在于拥有判断力的人，以及敢于使用这种判断力的勇气。</p>
+<p>你选择“不去构建”的东西，才真正定义了你的产品。</p>
+<p>针对上述三个约束，各追踪一个核心信号：</p>
+<ol>
+<li>验证质量：看回滚率（Revert rate）；</li>
+<li>决策效率：看从获得证据到做出决定的时间；</li>
+<li>止损纪律：看未达标实验按时被砍掉的比例。</li>
+</ol>
+<p>其中，回滚率就是你的“劣质产出晴雨表”（Slop meter），最应该先盯紧它。</p>
+<p>如果你试图给目标加一个零，却发现回滚率开始攀升，那就退回上一级，把你跳过的检查机制补上。你增加“零”的速度，只能跟得上你验证机制完善的速度。</p>
+<p>在你的代码仓库里维护一个 IMPOSSIBLE.md 文件：记录你的 Agent 尝试过但失败的任务，连同当时的任务描述、Prompt、上下文以及失败的检查项。当有人问你“AI 真的能实现这种跨越吗？”时，你能拿出的最好回答就是你的“不可能清单”，以及这份清单是如何演变的。</p>
+<p>模型每隔几个月就在进化。如果有人自信满满地说“这个 Agent 绝对做不了 X”，三个月后他很可能是错的。下次当你重新运行不可能清单里的任务时，试着提供更好的输入和更好的检查标准——因为很多看起来“不可能”的事情，其实只是需求没有定义清楚而已。</p>
+<p>你的“不可能清单”会用实际结果来同时检验你和模型两边的预估。随着模型和你的检查机制不断变强，定期重跑这份清单，让你的野心跟着结果一起水涨船高。</p>
+<p>尽快挑一个项目——最好是你一直因为“觉得太大”而拖延着没做的那个。 把原本的估算工期除以 30 左右，然后问自己：要赶上那个日期，哪些条件必须成立？把所有拦路虎都写下来。</p>
+<p>今天就从解决这些拦路虎开始。其中一部分障碍之所以存在，只是因为过去写代码很慢——试着去掉那些步骤直接推进项目。剩下的障碍，则是你目前还缺失的验证机制——先把这些检查机制建好。然后把目标、护栏、清晰的完成标准以及验收方法一起交给 Agent，看看它能跑到多远。</p>
+<p>如果成了，就去挑战更大的目标！如果没成，找出原因。</p>
+<p>也许是目标太模糊，也许是检查机制缺失，也许是现在的模型还做不到。把能修的修好，做不到的放进 IMPOSSIBLE.md，等下一个新模型发布时再试一次。同时盯紧你的回滚率、决策耗时，以及是否按时砍掉了不达标的实验。如果回滚率开始抬头，先修好验证机制，再去加下一个零。</p>
+<p>电动机确实帮到了工厂，但很多工厂依然保留着围绕旧传动轴设计的布局。要想榨干电动机的全部潜力，他们必须把机器挪个位置。</p>
+<p>你现在的项目计划，很可能是在“构建成本高昂”的年代制定的。在让 Agent 帮着把旧计划做得更快之前，先问自己一个问题：如果是今天重新开始，你还会制定同样的计划吗？如果不会，那就从改变计划开始。</p>
+<p>我知道我是站在 AI 实验室的视角写下这些的，而大多数人还得考虑 Token 预算。我并不是建议大家无脑烧 Token。从你现有的计划里，挑出一个最能让你看清 Agent 能力边界的宏大任务，从那里开始吧。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/AI/" rel="tag"># AI</a>
+              <a href="/tags/Agent/" rel="tag"># Agent</a>
+              <a href="/tags/%E5%B7%A5%E7%A8%8B%E6%95%88%E7%8E%87/" rel="tag"># 工程效率</a>
+              <a href="/tags/%E4%BA%A7%E5%93%81%E5%AE%9E%E9%AA%8C/" rel="tag"># 产品实验</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/11/02/2026-11-02-change-your-life-feedback-loop/" rel="prev" title="改变人生，先看清自己每天在重复什么">
+                  <i class="fa fa-angle-left"></i> 改变人生，先看清自己每天在重复什么
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Ervin Zhang</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+      <span>站点总字数：</span>
+    <span title="站点总字数">305k</span>
+  </span>
+</div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+<script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"debug":false,"model":{"jsonPath":"/live2dw/assets/tororo.model.json"},"display":{"position":"left","width":180,"height":360},"mobile":{"show":false,"scale":0.5},"log":false});</script></body>
+</html>
