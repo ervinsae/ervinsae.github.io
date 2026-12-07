@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How the Claude Code team does code review — 中英对照精读</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-card: #f1f5f9;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #d97706;
+      --accent-soft: rgba(217, 119, 6, 0.14);
+      --accent-ring: rgba(217, 119, 6, 0.45);
+      --link: #2563eb;
+      --font-size: 16px;
+      --line-height: 1.78;
+    }
+    [data-theme="sepia"] {
+      --bg: #fbf7ef;
+      --bg-subtle: #f4ede0;
+      --bg-card: #ece2cf;
+      --text: #2c241b;
+      --text-muted: #786a58;
+      --border: #e2d5be;
+      --accent: #b45309;
+      --accent-soft: rgba(180, 83, 9, 0.14);
+      --accent-ring: rgba(180, 83, 9, 0.45);
+      --link: #1d4ed8;
+    }
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --bg-subtle: #1e293b;
+      --bg-card: #1e293b;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.18);
+      --accent-ring: rgba(245, 158, 11, 0.5);
+      --link: #60a5fa;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
+      font-size: var(--font-size);
+      line-height: var(--line-height);
+      transition: background 0.2s, color 0.2s;
+    }
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .brand-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg-subtle);
+    }
+    .btn-group button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 5px 10px;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-group button:hover {
+      color: var(--text);
+    }
+    .btn-group button.active {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    .toc-toggle {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .layout {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .toc-drawer {
+      display: none;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 8px;
+    }
+    .toc-drawer.open {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+      gap: 10px;
+    }
+    .toc-link {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .toc-link:hover {
+      background: var(--bg-card);
+      border-color: var(--border);
+    }
+    .toc-en {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .toc-zh {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .hero {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 12px;
+    }
+    .hero-cover {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+    .hero-titles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .hero-titles h1 {
+      margin: 0 0 10px;
+      font-size: 1.85em;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .hero-meta a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    .hero-meta a:hover { text-decoration: underline; }
+    .tip-bar {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .bilingual-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      transition: background 0.15s;
+    }
+    .bilingual-row:hover {
+      background: var(--bg-subtle);
+    }
+    .bilingual-row p {
+      margin: 0;
+    }
+    .bilingual-row h2 {
+      margin: 22px 0 4px;
+      font-size: 1.35em;
+      line-height: 1.35;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--accent-soft);
+    }
+    .row-heading:hover {
+      background: transparent;
+    }
+    .bilingual-row ul, .bilingual-row ol {
+      margin: 0;
+      padding-left: 22px;
+    }
+    .bilingual-row li {
+      margin-bottom: 6px;
+    }
+    .col-en a, .col-zh a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .sent {
+      border-radius: 4px;
+      padding: 1px 2px;
+      margin: 0 -2px;
+      cursor: pointer;
+      transition: background 0.12s, box-shadow 0.12s;
+    }
+    .sent.hl {
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px var(--accent-ring);
+    }
+    .sent.pinned {
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .figure-row {
+      margin: 22px 0;
+      padding: 16px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: center;
+    }
+    .figure-row img {
+      max-width: 100%;
+      max-height: 540px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .figure-row figcaption {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .row-meta-note {
+      margin-top: 20px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      color: var(--text-muted);
+      font-size: 0.92em;
+    }
+    /* View modes */
+    body.mode-en .col-zh, body.mode-en .fig-zh { display: none; }
+    body.mode-en .bilingual-row, body.mode-en .hero-titles { grid-template-columns: 1fr; max-width: 780px; margin-left: auto; margin-right: auto; }
+    body.mode-zh .col-en, body.mode-zh .fig-en { display: none; }
+    body.mode-zh .bilingual-row, body.mode-zh .hero-titles { grid-template-columns: 1fr; max-width: 780px; margin-left: auto; margin-right: auto; }
+
+    @media (max-width: 720px) {
+      .bilingual-row, .hero-titles {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .col-zh {
+        padding-left: 12px;
+        border-left: 3px solid var(--accent-soft);
+        color: var(--text-muted);
+      }
+    }
+  </style>
+</head>
+<body data-theme="light">
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">中英对照精读</span>
+        <span>How the Claude Code team does code review</span>
+      </div>
+      <div class="controls">
+        <button class="toc-toggle" id="toc-btn">📑 目录</button>
+        <div class="btn-group" id="mode-group">
+          <button data-mode="both" class="active">中英对照</button>
+          <button data-mode="en">仅英文</button>
+          <button data-mode="zh">仅中文</button>
+        </div>
+        <div class="btn-group" id="font-group">
+          <button data-size="14px">小</button>
+          <button data-size="16px" class="active">中</button>
+          <button data-size="18.5px">大</button>
+        </div>
+        <div class="btn-group" id="theme-group">
+          <button data-theme="light" class="active">浅色</button>
+          <button data-theme="sepia">护眼</button>
+          <button data-theme="dark">深色</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <nav class="toc-drawer" id="toc-drawer">
+      <a href="#sec-3" class="toc-link"><span class="toc-en">Rethinking the goal of code review</span><span class="toc-zh">重新思考代码审查的目标</span></a>
+<a href="#sec-13" class="toc-link"><span class="toc-en">Human time and attention</span><span class="toc-zh">人类的时间与注意力</span></a>
+<a href="#sec-18" class="toc-link"><span class="toc-en">What&#x27;s the journey of a change?</span><span class="toc-zh">一次变更的旅程是怎样的？</span></a>
+<a href="#sec-67" class="toc-link"><span class="toc-en">How we make the reviewer better</span><span class="toc-zh">我们如何让审查器变得更好</span></a>
+<a href="#sec-81" class="toc-link"><span class="toc-en">Humans in the loop</span><span class="toc-zh">人在回路（Humans in the loop）</span></a>
+<a href="#sec-89" class="toc-link"><span class="toc-en">Team context</span><span class="toc-zh">团队上下文（Team context）</span></a>
+<a href="#sec-96" class="toc-link"><span class="toc-en">&quot;You land it, you own it&quot;</span><span class="toc-zh">“你合并，你负责”（You land it, you own it）</span></a>
+<a href="#sec-104" class="toc-link"><span class="toc-en">Changing course</span><span class="toc-zh">及时转向（Changing course）</span></a>
+<a href="#sec-107" class="toc-link"><span class="toc-en">How to implement</span><span class="toc-zh">如何落地实施</span></a>
+<a href="#sec-136" class="toc-link"><span class="toc-en">Where this is headed</span><span class="toc-zh">未来的方向</span></a>
+    </nav>
+
+    <section class="hero">
+      <img class="hero-cover" src="/images/posts/claude-code-review-bilingual/original-cover.jpg" alt="How the Claude Code team does code review" />
+      <div class="hero-titles">
+        <div class="col-en"><h1>How the Claude Code team does code review</h1></div>
+        <div class="col-zh"><h1>Claude Code 团队如何做代码审查</h1></div>
+      </div>
+      <div class="hero-meta">
+        <span>作者：<strong>Addy Osmani</strong> (@addyosmani)</span>
+        <span>发布时间：2026-10-26</span>
+        <a href="https://x.com/addyosmani/status/2114604912520921136" target="_blank" rel="noopener noreferrer">查看 X 原帖 ↗</a>
+        <a href="https://claude.dev/blog/solving-code-review-at-anthropic/" target="_blank" rel="noopener noreferrer">Anthropic 原文博客 ↗</a>
+      </div>
+    </section>
+
+    <div class="tip-bar">
+      <span>💡 <strong>逐句精读提示</strong>：鼠标悬停在任意英文或中文句子上，对应译文/原文会同步高亮；点击句子可锁定高亮。</span>
+      <span id="clear-pin" style="cursor:pointer; color: var(--accent); display:none;">清除锁定</span>
+    </div>
+
+    <article id="article-body">
+
+    <div class="bilingual-row" id="b-0">
+      <div class="col-en"><p><span class="sent" data-sid="0-0">We previously mentioned that Claude writes about 90 percent of the code for Claude Code.</span> <span class="sent" data-sid="0-1">So how do we do code review at this scale?</span> <span class="sent" data-sid="0-2">Who reads code anyway?</span> <span class="sent" data-sid="0-3">What happens if code goes wrong?</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="0-0">我们之前提到过，Claude Code 大约 90% 的代码都是由 Claude 编写的。</span><span class="sent" data-sid="0-1">那么在这种规模下，我们是如何做代码审查（code review）的呢？</span><span class="sent" data-sid="0-2">到底是谁在读代码？</span><span class="sent" data-sid="0-3">如果代码出了问题又该怎么办？</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-1">
+      <div class="col-en"><p><span class="sent" data-sid="1-0">This post describes our team&#x27;s code review process at Claude Code and how we have improved it.</span> <span class="sent" data-sid="1-1">Between June and September, we saw more than double the number of pull requests that were merged to the codebase for Claude Code, while the share of pull requests that had to be reverted fell by more than 40 percent.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="1-0">本文介绍了我们 Claude Code 团队的代码审查流程，以及我们是如何不断改进它的。</span><span class="sent" data-sid="1-1">在 6 月到 9 月期间，合并到 Claude Code 代码库中的 Pull Request（PR）数量翻了一倍多，而需要回滚（revert）的 PR 比例却下降了 40% 以上。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-2">
+      <div class="col-en"><p><span class="sent" data-sid="2-0">We didn&#x27;t stop doing code review.</span> <span class="sent" data-sid="2-1">Instead, we&#x27;ve automated the majority of reading and tuned it to optimize for human time and effort.</span> <span class="sent" data-sid="2-2">We&#x27;ve also made significant investments into improving the speed and ease of reverting mistakes.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="2-0">我们并没有停止做代码审查。</span><span class="sent" data-sid="2-1">相反，我们将大部分“阅读代码”的工作自动化了，并对其进行了调优，以最大限度地节省人类的时间和精力。</span><span class="sent" data-sid="2-2">同时，我们在提高回滚错误的速度和便捷性方面也投入了大量精力。</span></p></div>
+    </div>
+
+        <div class="bilingual-row row-heading" id="sec-3">
+          <div class="col-en"><h2>Rethinking the goal of code review</h2></div>
+          <div class="col-zh"><h2>重新思考代码审查的目标</h2></div>
+        </div>
+
+    <div class="bilingual-row" id="b-4">
+      <div class="col-en"><p><span class="sent" data-sid="4-0">With agents writing code, the volume of changes increases rapidly.</span> <span class="sent" data-sid="4-1">In our monorepo, we went from approximately 2,500 changes merging each day in May to over <a href="https://www.anthropic.com/engineering/redesigning-source-control" target="_blank" rel="noopener noreferrer">30,000</a> in September of this year.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="4-0">随着智能体（agent）开始编写代码，代码变更的体量正在急剧增长。</span><span class="sent" data-sid="4-1">在我们的单一代码库（monorepo）中，每天合并的变更数从今年 5 月的约 2,500 次跃升至 9 月的 30,000 多次。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-5">
+      <div class="col-en"><p><span class="sent" data-sid="5-0">While Claude Code is not in our monorepo, it has a lot of pressure on it as well.</span> <span class="sent" data-sid="5-1">When you&#x27;re moving fast like that, it becomes increasingly hard, if not impossible, to do code review manually, line by line.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="5-0">虽然 Claude Code 不在我们的 monorepo 中，但它同样面临着巨大的迭代压力。</span><span class="sent" data-sid="5-1">当推进速度如此之快时，逐行进行人工代码审查即便不是完全不可能，也会变得越来越困难。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-6">
+      <div class="col-en"><p><strong>Code review serves two purposes:</strong></p></div>
+      <div class="col-zh"><p>代码审查有两个目的：</p></div>
+    </div>
+
+        <div class="bilingual-row row-list">
+          <div class="col-en"><ol><li>Detect and correct bugs before they ship</li><li>Develop a shared understanding of the codebase </li></ol></div>
+          <div class="col-zh"><ol><li>在代码上线前发现并修正 Bug</li><li>建立对代码库的共同理解（shared understanding）</li></ol></div>
+        </div>
+
+    <div class="bilingual-row" id="b-9">
+      <div class="col-en"><p>While this article focuses primarily on the first goal, we&#x27;ll discuss the second goal toward the end of the post.</p></div>
+      <div class="col-zh"><p>虽然本文主要聚焦于第一个目标，但我们会在文章末尾讨论第二个目标。</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-10">
+      <div class="col-en"><p>We view &quot;did someone read the code?&quot; as an imprecise measure of &quot;what could go wrong with this change, and what check - automated or human - is the right one to catch it?&quot;</p></div>
+      <div class="col-zh"><p>我们认为，“有没有人读过这段代码？”只是对另一个核心问题的粗略衡量——即“这项变更可能会出什么问题？用什么检查手段（自动化的还是人工的）最适合捕捉它？”</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-11">
+      <div class="col-en"><p><span class="sent" data-sid="11-0">This question also changed the timing of code review.</span> <span class="sent" data-sid="11-1">Traditionally, code review was a check performed after the fact, when the code was written, the PR was filed, and someone waited for someone else to take a look.</span> <span class="sent" data-sid="11-2">Instead, we&#x27;ve integrated code review into the workflow.</span> <span class="sent" data-sid="11-3">It&#x27;s more like a spellcheck that you continuously do while writing.</span> </p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="11-0">这个追问也改变了代码审查的时机。</span><span class="sent" data-sid="11-1">传统上，代码审查是一种“事后检查”——代码写完了、PR 提交了，然后等着别人来看一眼。</span><span class="sent" data-sid="11-2">而现在，我们将代码审查直接融入了工作流之中。</span><span class="sent" data-sid="11-3">它更像是一种拼写检查，在你写代码的过程中持续进行。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-12">
+      <div class="col-en"><p><span class="sent" data-sid="12-0">The majority of changes have already been reviewed and corrected by Claude, at least once, before a human is asked to take a look.</span> <span class="sent" data-sid="12-1">In this way, we catch most of the routine bugs and reserve human attention for more high-level considerations.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="12-0">在请人类工程师查看之前，绝大多数变更都已经至少被 Claude 审查并修正过一次了。</span><span class="sent" data-sid="12-1">通过这种方式，我们拦截了大部分常规 Bug，从而把人类的注意力留给更高层次的思考。</span></p></div>
+    </div>
+
+        <div class="bilingual-row row-heading" id="sec-13">
+          <div class="col-en"><h2>Human time and attention </h2></div>
+          <div class="col-zh"><h2>人类的时间与注意力</h2></div>
+        </div>
+
+    <div class="bilingual-row" id="b-14">
+      <div class="col-en"><p><span class="sent" data-sid="14-0">We want to reserve human time and attention for things only humans can handle, while making sure we have enough automation to cover the rest.</span> <span class="sent" data-sid="14-1">Even at our current pace, there is still an incredible amount of work for humans to do, and our team is encountering new and novel challenges almost every day.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="14-0">我们希望把人类的时间和注意力留给只有人类才能处理的事情，同时确保有足够的自动化手段覆盖其余部分。</span><span class="sent" data-sid="14-1">即使在目前的节奏下，仍然有大量工作需要人类来完成，而且我们的团队几乎每天都在遇到前所未有的新挑战。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-15">
+      <div class="col-en"><p><span class="sent" data-sid="15-0">For this reason, human time is a dual-sided cost.</span> <span class="sent" data-sid="15-1">Not only do we count the time people spend doing code review, but also the time that they spend fixing bugs that are introduced by bad code.</span> <span class="sent" data-sid="15-2">If we reduce the first without reducing the second, we&#x27;re not really saving human time.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="15-0">正因如此，人类时间是一种双面成本。</span><span class="sent" data-sid="15-1">我们不仅要计算人们花在代码审查上的时间，还要计算他们花在修复由劣质代码引入的 Bug 上的时间。</span><span class="sent" data-sid="15-2">如果只减少了前者而没有减少后者，那我们其实并没有真正节省人类时间。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-16">
+      <div class="col-en"><p>So, our goal is that the majority of pull requests in our Claude Code repos (the CLI, the desktop and web apps, and the mobile apps) should merge with a maximum of one person in the loop (who could be the author) without an increase in reverts or incidents. </p></div>
+      <div class="col-zh"><p>因此，我们的目标是：Claude Code 各代码库（包括 CLI、桌面端、Web 端以及移动端应用）中的绝大多数 PR，应该在最多只有一人参与（可以是作者本人）的情况下完成合并，同时不增加回滚率或线上故障率。</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-17">
+      <div class="col-en"><p><span class="sent" data-sid="17-0">We track our human time in terms of median human approvals per PR (along with the 95th percentile), the number of human comments, and how long a PR waits on a person.</span> <span class="sent" data-sid="17-1">We use the revert and incident rates as a guardrail: if these metrics increase, we haven&#x27;t reduced human time, just relocated it.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="17-0">我们通过每个 PR 的人工批准次数中位数（以及 P95 分位数）、人工评论数，以及 PR 等待人工处理的时长来追踪人类时间成本。</span><span class="sent" data-sid="17-1">同时，我们将回滚率和故障率作为护栏指标（guardrail）：如果这些指标上升了，说明我们并没有真正减少人类时间，只是把时间转移到了别处。</span></p></div>
+    </div>
+
+        <div class="bilingual-row row-heading" id="sec-18">
+          <div class="col-en"><h2>What&#x27;s the journey of a change?</h2></div>
+          <div class="col-zh"><h2>一次变更的旅程是怎样的？</h2></div>
+        </div>
+
+    <div class="bilingual-row" id="b-19">
+      <div class="col-en"><p>A typical change, whether it&#x27;s from an engineer&#x27;s laptop or a Claude session in Slack, goes through multiple layers of review. </p></div>
+      <div class="col-zh"><p>无论一次典型的变更来自工程师的笔记本电脑，还是来自 Slack 中的一个 Claude 会话，它都会经过多层审查。</p></div>
+    </div>
+
+        <figure class="figure-row" id="b-20">
+          <a href="/images/posts/claude-code-review-bilingual/figure-a.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="/images/posts/claude-code-review-bilingual/figure-a.jpg" alt="FIG A: The life of a change" loading="lazy">
+          </a>
+          <figcaption>
+            <span class="fig-en">FIG A: The life of a change</span>
+            <span class="fig-zh">图 A：一次变更的生命周期（The life of a change）</span>
+          </figcaption>
+        </figure>
+
+    <div class="bilingual-row" id="b-21">
+      <div class="col-en"><p><span class="sent" data-sid="21-0">Above is the typical Claude Code change, from the author&#x27;s environment to production.</span> <span class="sent" data-sid="21-1">Most of this process is automated, with human attention focused on the risky part.</span> </p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="21-0">上图展示了一次典型的 Claude Code 变更从作者开发环境到生产环境的完整路径。</span><span class="sent" data-sid="21-1">这一过程大部分都是自动化的，人类的注意力则集中在高风险部分。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-22">
+      <div class="col-en"><p>We have six layers of checks with a rollback mechanism to handle any issues that get through.</p></div>
+      <div class="col-zh"><p>我们设有六层检查机制，并配合回滚机制来处理漏网之鱼。</p></div>
+    </div>
+
+        <figure class="figure-row" id="b-23">
+          <a href="/images/posts/claude-code-review-bilingual/figure-b.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="/images/posts/claude-code-review-bilingual/figure-b.jpg" alt="FIG B: Layers, not one gate" loading="lazy">
+          </a>
+          <figcaption>
+            <span class="fig-en">FIG B: Layers, not one gate</span>
+            <span class="fig-zh">图 B：多层防线，而非单一关卡（Layers, not one gate）</span>
+          </figcaption>
+        </figure>
+
+    <div class="bilingual-row" id="b-24">
+      <div class="col-en"><p><span class="sent" data-sid="24-0">Each layer catches some bugs while missing others.</span> <span class="sent" data-sid="24-1">Few bugs get through all of the layers, and if some do, we have a rollback mechanism in place.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="24-0">每一层都会拦截一部分 Bug，同时漏掉另一部分。</span><span class="sent" data-sid="24-1">极少有 Bug 能穿透所有防线；即便真有漏网之鱼，我们也有回滚机制兜底。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-25">
+      <div class="col-en"><p><strong>1.Pre-PR verification:</strong></p></div>
+      <div class="col-zh"><p>1. 提交 PR 前的验证（Pre-PR verification）：</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-26">
+      <div class="col-en"><p><span class="sent" data-sid="26-0">Most of our review is done before we create a PR.</span> <span class="sent" data-sid="26-1">We ask Claude to do something runnable, such as running tests, the build, or comparing a screenshot to the design.</span> <span class="sent" data-sid="26-2">Instead of saying the task is done, we ask it to show us the result.</span> <span class="sent" data-sid="26-3">Then, a subagent reviews the diff with fresh context.</span> <span class="sent" data-sid="26-4">Both these strategies are part of our <a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">guide to best practices</a>.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="26-0">我们大部分的审查工作在创建 PR 之前就已经完成了。</span><span class="sent" data-sid="26-1">我们会要求 Claude 执行可运行的验证动作，例如跑测试、构建项目，或者将截图与设计稿进行对比。</span><span class="sent" data-sid="26-2">我们不让它只说“任务已完成”，而是要求它把运行结果展示给我们看。</span><span class="sent" data-sid="26-3">接着，一个拥有全新上下文（fresh context）的子智能体（subagent）会审查这次的 diff。</span><span class="sent" data-sid="26-4">这两种策略都收录在我们的最佳实践指南中。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-27">
+      <div class="col-en"><p>Before opening a PR, many of us also run a handful of internal skills -- bug hunting, diff reduction, end-to-end validation, and checking our UI changes against our design guidelines.</p></div>
+      <div class="col-zh"><p>在发起 PR 之前，我们团队中很多人还会运行一系列内部技能（skills）——包括 Bug 排查、diff 精简、端到端验证，以及对照设计规范检查 UI 变更。</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-28">
+      <div class="col-en"><p>According to Boris Cherny, who created Claude Code, equipping Claude with a <a href="https://x.com/bcherny/status/2007179861115511237" target="_blank" rel="noopener noreferrer">verification process</a> is probably the biggest key to higher quality outcomes.</p></div>
+      <div class="col-zh"><p>据 Claude Code 的创建者 Boris Cherny 所说，为 Claude 配备一套验证流程，很可能是获得更高质量输出的最大关键。</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-29">
+      <div class="col-en"><p>He estimates that a verification process improves the quality of Claude&#x27;s output by a factor of two to three.</p></div>
+      <div class="col-zh"><p>他估计，验证流程能将 Claude 的输出质量提升两到三倍。</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-30">
+      <div class="col-en"><p>The verification process for any given domain can be very different:</p></div>
+      <div class="col-zh"><p>不同领域的验证流程可能会有很大差异：</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-31">
+      <div class="col-en"><p><span class="sent" data-sid="31-0">Sometimes it&#x27;s as simple as running a bash command.</span> <span class="sent" data-sid="31-1">Sometimes it&#x27;s running a test suite.</span> <span class="sent" data-sid="31-2">Sometimes it&#x27;s testing the app in a browser or phone simulator.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="31-0">有时它简单到只是运行一条 bash 命令。</span><span class="sent" data-sid="31-1">有时是运行一整套测试套件。</span><span class="sent" data-sid="31-2">有时则是在浏览器或手机模拟器中测试应用。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-32">
+      <div class="col-en"><p>If the automated reviewer is consistently flagging the same issue, we fix it at the source -- via the skill itself, a lint rule, or updating documentation files like:</p></div>
+      <div class="col-zh"><p>如果自动化审查器（automated reviewer）反复标记同一个问题，我们就会从源头上解决它——通过改进 skill 本身、添加 lint 规则，或者更新如下文档文件：</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-33">
+      <div class="col-en"><p><span class="sent" data-sid="33-0">CLAUDE.md -- The project description file that you can use to give Claude context about the project (technology stack, conventions, goals, non-goals).</span> <span class="sent" data-sid="33-1">Claude Code pulls this file in for every single review, so we keep it brief for large codebases and reference the rest of the documentation here.</span> <span class="sent" data-sid="33-2">When code breaks a convention in this file, or an update makes something in it out of date, the reviewer flags it.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="33-0">CLAUDE.md —— 项目描述文件，用于向 Claude 提供项目上下文（技术栈、编码规范、目标与非目标）。</span><span class="sent" data-sid="33-1">Claude Code 在每一次审查中都会拉取这个文件，因此对于大型代码库，我们会保持它简明扼要，并在其中引用其余文档。</span><span class="sent" data-sid="33-2">当代码违反了该文件中的某项规范，或某次更新导致文件中的内容过时时，审查器就会将其标记出来。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-34">
+      <div class="col-en"><p><span class="sent" data-sid="34-0">REVIEW.md -- The file where code owners tell the reviewer what matters in their part of the code.</span> <span class="sent" data-sid="34-1">We separately verify whether the reviewer is actually following these guidelines.</span> <span class="sent" data-sid="34-2">Good ones are brief and focus on:</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="34-0">REVIEW.md —— 代码所有者（code owners）用来告诉审查器在各自负责的代码区域中“什么最重要”的文件。</span><span class="sent" data-sid="34-1">我们会单独验证审查器是否真的遵守了这些准则。</span><span class="sent" data-sid="34-2">写得好的 REVIEW.md 通常简洁明了，重点关注以下几点：</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-35">
+      <div class="col-en"><p>Defining project failure (the docs should not lie; the config should not misroute) Limiting nitpicking Defining ignored paths Requiring file + line reference, not guessing filenames Requiring top-level summary including count and clear statement of &quot;no issues&quot;</p></div>
+      <div class="col-zh"><p>定义项目级故障（文档不能撒谎；配置不能错误路由）；限制吹毛求疵（nitpicking）；定义忽略路径；要求给出“文件 + 行号”引用，而非猜测文件名；要求提供顶层摘要，包括问题数量以及明确的“无问题（no issues）”声明。</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-36">
+      <div class="col-en"><p><strong>2. AI review on every pull request</strong></p></div>
+      <div class="col-zh"><p>2. 每个 Pull Request 上的 AI 审查</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-37">
+      <div class="col-en"><p>Every PR receives a Claude review before a human review. </p></div>
+      <div class="col-zh"><p>每个 PR 在人工审查之前，都会先接受一次 Claude 审查。</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-38">
+      <div class="col-en"><p><span class="sent" data-sid="38-0">The diff is analyzed against the entire codebase and the intent of the PR as stated by the PR author.</span> <span class="sent" data-sid="38-1">It checks that: the change actually addresses the issue the change fits into the larger system the change does not break other parts of the codebase</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="38-0">审查器会结合整个代码库以及 PR 作者声明的改动意图来分析 diff。</span><span class="sent" data-sid="38-1">它会检查：该变更是否真正解决了问题、是否契合整个大系统，以及是否会破坏代码库的其他部分。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-39">
+      <div class="col-en"><p>When reviewing a bug fix, the bot tries to find the root cause.</p></div>
+      <div class="col-zh"><p>在审查 Bug 修复时，机器人还会尝试寻找问题的根因（root cause）。</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-40">
+      <div class="col-en"><p><span class="sent" data-sid="40-0">Our public product, <a href="https://code.claude.com/docs/en/code-review" target="_blank" rel="noopener noreferrer">Code Review for Claude Code</a>, is now available to all Team and Enterprise customers.</span> <span class="sent" data-sid="40-1">There is a lighter version for local use as well -- /code-review.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="40-0">我们的公开产品 Code Review for Claude Code 现已向所有 Team 和 Enterprise 客户开放。</span><span class="sent" data-sid="40-1">同时还有一个用于本地的轻量版本 —— /code-review。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-41">
+      <div class="col-en"><p><span class="sent" data-sid="41-0">Since we released the research preview, the share of our internal PRs getting substantive review comments has gone from 16% to 54%.</span> <span class="sent" data-sid="41-1">Code Review detects issues on the majority of PRs with more than 1,000 lines and returns clean results on most smaller PRs.</span> <span class="sent" data-sid="41-2">Repos can be configured by admins to use Quick, Standard, or Deep modes.</span> <span class="sent" data-sid="41-3">Deep is useful in cases where the cost of missing a single bug is higher than the time spent reviewing code.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="41-0">自发布研究预览版以来，我们内部 PR 获得实质性审查意见的比例已从 16% 提升至 54%。</span><span class="sent" data-sid="41-1">Code Review 能在大多数超过 1,000 行的 PR 中发现问题，而对大多数小型 PR 则能直接返回通过结果。</span><span class="sent" data-sid="41-2">管理员可以为代码库配置 Quick（快速）、Standard（标准）或 Deep（深度）模式。</span><span class="sent" data-sid="41-3">当漏掉一个 Bug 的代价高于审查代码所花的时间时，Deep 模式会非常有用。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-42">
+      <div class="col-en"><p>Findings are vetted by multiple other agents before human review:</p></div>
+      <div class="col-zh"><p>审查发现的问题会先由多个其他智能体复核，然后再交给人工审查：</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-43">
+      <div class="col-en"><p>Multiple agents run in parallel to hunt for bugs </p></div>
+      <div class="col-zh"><p>多个智能体并行运行，专门搜寻 Bug</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-44">
+      <div class="col-en"><p>A separate vote decides if a finding is valid or a false positive, only confirming the findings that have enough votes </p></div>
+      <div class="col-zh"><p>由一个独立的投票机制决定某条发现是有效问题还是误报（false positive），只保留获得足够票数的发现</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-45">
+      <div class="col-en"><p>Findings that are only style/diagnostics/cleanup related are filtered out (we A/B tested these filters on our own PRs before rolling them out)</p></div>
+      <div class="col-zh"><p>仅涉及代码风格、诊断信息或清理类的发现会被过滤掉（我们在全面上线前，曾在自己的 PR 上对这些过滤器做过 A/B 测试）</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-46">
+      <div class="col-en"><p>The remaining findings are presented as inline comments, ordered by severity level and marked as:</p></div>
+      <div class="col-zh"><p>其余的发现会以行内评论（inline comments）的形式呈现，按严重程度排序，并标记为：</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-47">
+      <div class="col-en"><p>Important Nit Pre-existing (so we don&#x27;t unfairly penalize the author for bugs that were not introduced by the PR)</p></div>
+      <div class="col-zh"><p>重要（Important）、吹毛求疵（Nit）、历史遗留（Pre-existing，这样我们就不会因为非本次 PR 引入的 Bug 而苛责作者）</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-48">
+      <div class="col-en"><p><span class="sent" data-sid="48-0">All findings must be addressed -- fixed or the thread is resolved with a reason.</span> <span class="sent" data-sid="48-1">In many cases, an agent will fix the problem overnight so the author returns to a PR that&#x27;s already been through another review pass.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="48-0">所有发现的问题都必须得到处理——要么修复，要么写明原因并关闭该讨论串（thread）。</span><span class="sent" data-sid="48-1">在很多情况下，智能体会在夜间自动修复这些问题，这样作者第二天回来看到的，就是一个已经完成新一轮审查的 PR。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-49">
+      <div class="col-en"><p><strong>3. Security review that can block</strong></p></div>
+      <div class="col-zh"><p>3. 具有阻塞能力的安全审查（Security review that can block）</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-50">
+      <div class="col-en"><p><span class="sent" data-sid="50-0">We also run an automated security review.</span> <span class="sent" data-sid="50-1">No PR can be merged while there is still an open finding (either from the code review or the security review).</span> <span class="sent" data-sid="50-2">The author can either fix the issue or close the thread with a short reason (how we deal with a false positive).</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="50-0">我们还会运行自动化的安全审查。</span><span class="sent" data-sid="50-1">只要还有未解决的发现（无论是来自代码审查还是安全审查），任何 PR 都无法合并。</span><span class="sent" data-sid="50-2">作者要么修复该问题，要么附上简短理由关闭讨论串（这就是我们处理误报的方式）。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-51">
+      <div class="col-en"><p><span class="sent" data-sid="51-0">A finding will be auto-closed if a subsequent commit addresses the problem.</span> <span class="sent" data-sid="51-1">You can set up the same thing with the open-source security review GitHub Action, or the /security-review command.</span> <span class="sent" data-sid="51-2">See automated security reviews in Claude Code for a guide on how to set this up.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="51-0">如果后续提交（commit）解决了该问题，对应的发现会被自动关闭。</span><span class="sent" data-sid="51-1">你可以使用开源的安全审查 GitHub Action 或 /security-review 命令来搭建同样的流程。</span><span class="sent" data-sid="51-2">具体配置方法请参见 Claude Code 中的自动化安全审查指南。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-52">
+      <div class="col-en"><p><strong>4. Automated checks that block</strong></p></div>
+      <div class="col-zh"><p>4. 具有阻塞能力的自动化检查</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-53">
+      <div class="col-en"><p><span class="sent" data-sid="53-0">Standard checks: lint, type checks, tests on all platforms, build.</span> <span class="sent" data-sid="53-1">(We wrote about how we scaled CI here.)</span> <span class="sent" data-sid="53-2">A typical CLI PR can have dozens of checks run before anyone looks at it.</span> <span class="sent" data-sid="53-3">The PR template has questions about how the change was tested and how to revert it.</span> <span class="sent" data-sid="53-4">Claude can answer those for you, but the author is responsible for reviewing them.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="53-0">标准检查包括：代码规范检查（lint）、类型检查、全平台测试以及构建。</span><span class="sent" data-sid="53-1">（我们在这里写过如何扩展 CI 的文章。）</span><span class="sent" data-sid="53-2">一个典型的 CLI PR 在任何人查看之前，可能会先跑完几十项检查。</span><span class="sent" data-sid="53-3">PR 模板中包含关于“如何测试此变更”以及“如何回滚此变更”的问题。</span><span class="sent" data-sid="53-4">Claude 可以帮你填写这些回答，但作者必须对审核这些内容负责。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-54">
+      <div class="col-en"><p><strong>5. Human approval, scaled by risk</strong></p></div>
+      <div class="col-zh"><p>5. 按风险分级的人工批准（Human approval, scaled by risk）</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-55">
+      <div class="col-en"><p>Some changes are more risky than others (e.g. a docs fix vs. an auto-updater change), so they require different levels of review.</p></div>
+      <div class="col-zh"><p>不同变更的风险各不相同（例如修改文档 vs. 修改自动更新程序），因此需要不同级别的审查。</p></div>
+    </div>
+
+        <figure class="figure-row" id="b-56">
+          <a href="/images/posts/claude-code-review-bilingual/figure-c.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="/images/posts/claude-code-review-bilingual/figure-c.jpg" alt="FIG C" loading="lazy">
+          </a>
+          <figcaption>
+            <span class="fig-en">FIG C</span>
+            <span class="fig-zh">图 C</span>
+          </figcaption>
+        </figure>
+
+    <div class="bilingual-row" id="b-57">
+      <div class="col-en"><p><span class="sent" data-sid="57-0">The tier is determined by the change, not the author.</span> <span class="sent" data-sid="57-1">A classifier determines the risk level based on the change.</span> <span class="sent" data-sid="57-2">Another classifier determines if a particular change actually requires another approval, even if the tier does not say it does.</span> <span class="sent" data-sid="57-3">Some paths always require another approval -- anything marked as sensitive by owners, and any CI workflow file.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="57-0">审查层级是由“变更本身”决定的，而不是由作者决定的。</span><span class="sent" data-sid="57-1">一个分类器会根据变更内容判断其风险等级。</span><span class="sent" data-sid="57-2">另一个分类器则会判断某项特定变更是否确实需要额外批准——即使当前层级规定不需要。</span><span class="sent" data-sid="57-3">某些路径总是需要额外批准——包括所有被所有者标记为敏感的路径，以及任何 CI 工作流文件。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-58">
+      <div class="col-en"><p><span class="sent" data-sid="58-0">Only authors on the repo&#x27;s trusted list receive relaxed review requirements, and that&#x27;s generally the team that owns the repo.</span> <span class="sent" data-sid="58-1">All others require a second person to approve.</span> <span class="sent" data-sid="58-2">Agent approvals don&#x27;t count as human approvals.</span> <span class="sent" data-sid="58-3">Automated review can clear a low-risk change, but it can&#x27;t stand in for a human when one is required.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="58-0">只有处于代码库受信任名单（trusted list）上的作者才能享受较宽松的审查要求，这通常是拥有该代码库的团队成员。</span><span class="sent" data-sid="58-1">其他所有人都需要第二个人批准。</span><span class="sent" data-sid="58-2">智能体的批准不能算作人工批准。</span><span class="sent" data-sid="58-3">自动化审查可以放行低风险变更，但在需要人工把关时，它绝不能替代人类。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-59">
+      <div class="col-en"><p><span class="sent" data-sid="59-0">The author of the change is responsible for it, so if an agent authors a PR the operator of the agent is always counted as one of the required reviewers.</span> <span class="sent" data-sid="59-1">A PR approval is only good for one commit.</span> <span class="sent" data-sid="59-2">If a new commit lands that can&#x27;t be trusted (e.g. an agent pushed something, or someone resolved a merge by hand), the PR must be reapproved.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="59-0">变更的作者要对其负责；因此如果由智能体发起 PR，操作该智能体的人始终会被计为必需的审查者之一。</span><span class="sent" data-sid="59-1">一次 PR 批准仅对当前这一个 commit 有效。</span><span class="sent" data-sid="59-2">如果有新的不可信 commit 落入（例如智能体推送了新内容，或者有人手动解决了合并冲突），该 PR 就必须重新获得批准。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-60">
+      <div class="col-en"><p><strong>6. Merge queue, feature flags and staged rollouts </strong></p></div>
+      <div class="col-zh"><p>6. 合并队列、功能开关与分阶段发布</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-61">
+      <div class="col-en"><p><span class="sent" data-sid="61-0">The merge queue ensures that all the checks run on main with the change applied.</span> <span class="sent" data-sid="61-1">This prevents merging two successful PRs into a broken main.</span> <span class="sent" data-sid="61-2">Typically, new features are rolled out behind a feature flag, with Anthropic employees getting access first.</span> <span class="sent" data-sid="61-3">Because we use the product extensively, we often notice regressions before our users do.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="61-0">合并队列（merge queue）确保在将变更应用到 main 分支后，所有检查都会重新运行一遍。</span><span class="sent" data-sid="61-1">这能防止“两个各自通过检查的 PR 合并后却把 main 分支搞坏”的情况。</span><span class="sent" data-sid="61-2">通常，新功能会隐藏在功能开关（feature flag）背后发布，并首先向 Anthropic 员工开放。</span><span class="sent" data-sid="61-3">由于我们自己高强度使用这款产品，我们往往能在用户之前就发现回归问题（regression）。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-62">
+      <div class="col-en"><p>When we roll out publicly, changes go to the latest channel first, and the stable channel trails behind. </p></div>
+      <div class="col-zh"><p>当面向公众发布时，变更会先进入 latest（最新）通道，而 stable（稳定）通道则会滞后一些。</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-63">
+      <div class="col-en"><p><strong>7. Fast feedback and rollback </strong></p></div>
+      <div class="col-zh"><p>7. 快速反馈与回滚</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-64">
+      <div class="col-en"><p><span class="sent" data-sid="64-0">Some bad merges will inevitably make it through.</span> <span class="sent" data-sid="64-1">This is our last line of defense, focused on identifying these as quickly as possible.</span> <span class="sent" data-sid="64-2">Changes behind feature flags can be disabled without deploying.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="64-0">一些有问题的合并不可避免地还是会漏过去。</span><span class="sent" data-sid="64-1">这是我们的最后一道防线，重点在于尽可能快地识别出这些问题。</span><span class="sent" data-sid="64-2">位于功能开关背后的变更无需重新部署即可直接关闭。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-65">
+      <div class="col-en"><p><span class="sent" data-sid="65-0">Claude Code runs a weekly on-call rotation and any incident reviews involve looking back to see what layer should have caught the problem.</span> <span class="sent" data-sid="65-1">It&#x27;s still up to the author and on-call to notice bad merges, in addition to monitoring the revert and incident dashboards.</span> <span class="sent" data-sid="65-2">We don&#x27;t yet have circuit breaker mechanisms that adjust approval requirements based on these, but it&#x27;s something we&#x27;re looking into as we&#x27;re making progress toward less human intervention in merging.</span> </p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="65-0">Claude Code 实行每周轮值（on-call）制度，任何故障复盘都会回溯审视“原本应该由哪一层防线拦截这个问题”。</span><span class="sent" data-sid="65-1">除了监控回滚和故障仪表盘之外，目前仍然需要依靠作者和值班人员来发现有问题的合并。</span><span class="sent" data-sid="65-2">我们目前还没有根据这些指标自动调整批准要求的熔断机制（circuit breaker），但随着我们不断推进减少合并过程中的人工干预，这正是我们正在研究的方向。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-66">
+      <div class="col-en"><p><span class="sent" data-sid="66-0">One team member noted that slowing down and reducing output can actually improve accuracy, but that&#x27;s mostly because the amount of work being done decreases overall.</span> <span class="sent" data-sid="66-1">Our priority is really on improving our ability to identify and correct issues quickly.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="66-0">一位团队成员指出，放慢速度、减少产出确实能提高准确率，但这主要是因为整体工作量变少了。</span><span class="sent" data-sid="66-1">我们真正的优先级，在于提升快速识别和修正问题的能力。</span></p></div>
+    </div>
+
+        <div class="bilingual-row row-heading" id="sec-67">
+          <div class="col-en"><h2>How we make the reviewer better</h2></div>
+          <div class="col-zh"><h2>我们如何让审查器变得更好</h2></div>
+        </div>
+
+    <div class="bilingual-row" id="b-68">
+      <div class="col-en"><p>Our code review process is an ongoing cycle of improvement:</p></div>
+      <div class="col-zh"><p>我们的代码审查流程是一个持续改进的循环：</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-69">
+      <div class="col-en"><p><span class="sent" data-sid="69-0">We use incidents as an evaluation metric.</span> <span class="sent" data-sid="69-1">The team collected incident-causing PRs, their fix-forwards and reverts, and had the engineers who understand the codebase verify the location and correctness of each bug.</span> <span class="sent" data-sid="69-2">The review system is evaluated daily against this collection.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="69-0">我们将线上故障用作评估指标（eval）。</span><span class="sent" data-sid="69-1">团队收集了引发故障的 PR、对应的前向修复（fix-forward）以及回滚记录，并让熟悉代码库的工程师逐一核实每个 Bug 的位置和准确性。</span><span class="sent" data-sid="69-2">审查系统每天都会针对这套数据集进行评估。</span></p></div>
+    </div>
+
+        <figure class="figure-row" id="b-70">
+          <a href="/images/posts/claude-code-review-bilingual/figure-d.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="/images/posts/claude-code-review-bilingual/figure-d.jpg" alt="FIG D: Our incidents are the eval" loading="lazy">
+          </a>
+          <figcaption>
+            <span class="fig-en">FIG D: Our incidents are the eval</span>
+            <span class="fig-zh">图 D：我们的故障就是评估集（Our incidents are the eval）</span>
+          </figcaption>
+        </figure>
+
+    <div class="bilingual-row" id="b-71">
+      <div class="col-en"><p>Every incident adds to the collection and every change to the review system is evaluated against the entire collection.</p></div>
+      <div class="col-zh"><p>每一次新故障都会被加入这个集合，而审查系统的每一次改动都会针对整个集合重新评估。</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-72">
+      <div class="col-en"><p><span class="sent" data-sid="72-0">To measure noise, we observe how humans react to the review comments.</span> <span class="sent" data-sid="72-1">It&#x27;s easy to improve our bug-finding rate if we&#x27;re okay with reporting lots of non-bugs, so this needs to be regulated.</span> <span class="sent" data-sid="72-2">We categorize each review comment into how the person on the PR handled it: fixed the issue, rejected it, clarified it as intentional, or decided it didn&#x27;t matter.</span> <span class="sent" data-sid="72-3">Additionally, we run the review system on PRs we know to be clean and observe how often the system reports something that would have resulted in a harmful change.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="72-0">为了衡量噪音水平，我们会观察人类工程师对审查评论的反应。</span><span class="sent" data-sid="72-1">如果我们不介意误报一大堆“非 Bug”，那提高 Bug 检出率是很容易的事，因此必须对此加以约束。</span><span class="sent" data-sid="72-2">我们根据 PR 上的负责人如何处理每条评论来对其进行分类：修复了问题、拒绝了建议、澄清这是有意为之，或者认为无关紧要。</span><span class="sent" data-sid="72-3">此外，我们还会在已知完全干净的 PR 上运行审查系统，观察系统多久会报告出一条“若采纳反而会造成有害改动”的误报。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-73">
+      <div class="col-en"><p>Our stated priorities are first, detecting real bugs, and second, reducing the number of review cycles.</p></div>
+      <div class="col-zh"><p>我们明确的首要目标是第一、发现真正的 Bug；第二、减少审查轮次。</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-74">
+      <div class="col-en"><p><span class="sent" data-sid="74-0">It&#x27;s more costly for an author to have to deal with a review comment when they&#x27;re an agent.</span> <span class="sent" data-sid="74-1">It only takes a second for a human to dismiss a nit, but when an agent has to address it, this results in another commit, and another cycle of review.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="74-0">当 PR 的作者是智能体时，处理一条审查评论的成本其实更高。</span><span class="sent" data-sid="74-1">人类忽略一个吹毛求疵的小建议（nit）只需一秒钟；但当智能体去处理它时，就会产生一次新的 commit，进而触发新一轮的审查循环。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-75">
+      <div class="col-en"><p><span class="sent" data-sid="75-0">The review process must converge.</span> <span class="sent" data-sid="75-1">It&#x27;s possible for an agent author and an agent reviewer to cycle forever.</span> <span class="sent" data-sid="75-2">We observed one PR in our CLI project cycle more than fifty times overnight, due to the back-and-forth between the agent author and the agent reviewer.</span> <span class="sent" data-sid="75-3">This cycle was stopped manually, but it could have gone on indefinitely.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="75-0">审查过程必须能够收敛（converge）。</span><span class="sent" data-sid="75-1">智能体作者和智能体审查器完全有可能陷入死循环。</span><span class="sent" data-sid="75-2">我们曾观察到 CLI 项目中的一个 PR 在一夜之间循环了五十多次，原因正是智能体作者和智能体审查器之间的来回拉扯。</span><span class="sent" data-sid="75-3">那次循环最终是靠人工叫停的，否则它可能会无限继续下去。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-76">
+      <div class="col-en"><p><span class="sent" data-sid="76-0">When we ran git blame on what the review system kept flagging, ~59% of it was code that had been there since its first pass.</span> <span class="sent" data-sid="76-1">Essentially, the review system was rarely finding new bugs, but finding a few more old ones on each cycle.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="76-0">当我们对审查系统反复标记的代码运行 git blame 时，发现其中约 59% 的代码早在第一轮就已经存在了。</span><span class="sent" data-sid="76-1">本质上，审查系统很少在后续轮次中发现新引入的 Bug，而只是在每一轮里多挑出几个原本就有的旧问题。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-77">
+      <div class="col-en"><p><span class="sent" data-sid="77-0">We made this worse because we had gotten into the habit of running several review cycles by default, because each cycle can find a different bug.</span> <span class="sent" data-sid="77-1">While it can be useful to iterate through several review cycles for a high-risk change, it&#x27;s not needed for every PR.</span> <span class="sent" data-sid="77-2">Our team started tracking the number of cycles-to-pass in addition to recall, and updated re-review to:</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="77-0">我们自己也把这个问题搞得更糟了——因为习惯了默认跑好几轮审查，毕竟每一轮都可能发现不同的 Bug。</span><span class="sent" data-sid="77-1">虽然对于高风险变更，多迭代几轮审查是有用的，但并非每个 PR 都需要这样做。</span><span class="sent" data-sid="77-2">我们的团队开始在召回率（recall）之外同时追踪“通过所需的轮次数”，并对重新审查（re-review）做了如下更新：</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-78">
+      <div class="col-en"><p><span class="sent" data-sid="78-0">Limit the number of cycles.</span> <span class="sent" data-sid="78-1">The review system asks the author to re-evaluate the approach after three cycles.</span> <span class="sent" data-sid="78-2">Limit re-review to just diff after the initial cycles.</span> <span class="sent" data-sid="78-3">Specify the class of bugs, so the author can correct all of them, not just one line.</span> <span class="sent" data-sid="78-4">Avoid re-reporting issues already observed.</span> <span class="sent" data-sid="78-5">The review agents are also run on the current codebase overnight, helping us identify historical bugs before they propagate.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="78-0">限制审查轮次。</span><span class="sent" data-sid="78-1">经过三轮之后，审查系统会要求作者重新评估整体方案。</span><span class="sent" data-sid="78-2">在初始几轮之后，将重新审查的范围限制在仅针对新增 diff。</span><span class="sent" data-sid="78-3">明确指出 Bug 的类别，让作者一次性修正所有同类问题，而不是只改那一行。</span><span class="sent" data-sid="78-4">避免重复报告已经发现过的问题。</span><span class="sent" data-sid="78-5">审查智能体还会在夜间对当前代码库进行全量扫描，帮助我们在历史 Bug 扩散之前提前发现它们。</span></p></div>
+    </div>
+
+        <figure class="figure-row" id="b-79">
+          <a href="/images/posts/claude-code-review-bilingual/figure-e.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="/images/posts/claude-code-review-bilingual/figure-e.jpg" alt="FIG E: Review that converges" loading="lazy">
+          </a>
+          <figcaption>
+            <span class="fig-en">FIG E: Review that converges</span>
+            <span class="fig-zh">图 E：能够收敛的审查（Review that converges）</span>
+          </figcaption>
+        </figure>
+
+    <div class="bilingual-row" id="b-80">
+      <div class="col-en"><p>Reduction in the average number of review rounds per internal pull request after Convergence.</p></div>
+      <div class="col-zh"><p>实施收敛优化（Convergence）后，内部 Pull Request 平均审查轮次的下降情况。</p></div>
+    </div>
+
+        <div class="bilingual-row row-heading" id="sec-81">
+          <div class="col-en"><h2>Humans in the loop</h2></div>
+          <div class="col-zh"><h2>人在回路（Humans in the loop）</h2></div>
+        </div>
+
+    <div class="bilingual-row" id="b-82">
+      <div class="col-en"><p><span class="sent" data-sid="82-0">Having a senior engineer stop working to review a common error is an expensive process compared to automating that process.</span> <span class="sent" data-sid="82-1">Human reviewers are still essential for some tasks:</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="82-0">与自动化处理相比，让一位资深工程师停下手头工作去审查一个常见错误是非常昂贵的。</span><span class="sent" data-sid="82-1">不过，人类审查者在以下几类任务中仍然不可或缺：</span></p></div>
+    </div>
+
+        <div class="bilingual-row row-list">
+          <div class="col-en"><ul><li>Should we even build this? Deciding whether or not to build something, setting the vision, taste, and goals for the product.</li></ul></div>
+          <div class="col-zh"><ul><li>我们到底应不应该做这个功能？决定是否要构建某样东西，以及为产品设定愿景、品味和目标。</li></ul></div>
+        </div>
+
+    <div class="bilingual-row" id="b-84">
+      <div class="col-en"><p>One team that claims they have solved the bottleneck of code review still performs human review for changes from outside the team to ensure that it is the right thing to build.</p></div>
+      <div class="col-zh"><p>某个声称已经解决了代码审查瓶颈的团队，对于来自团队外部的变更仍然会进行人工审查，以确保它确实是“值得构建的正确事物”。</p></div>
+    </div>
+
+        <div class="bilingual-row row-list">
+          <div class="col-en"><ul><li>Auditing dangerous code (billing, auto-updater, CI workflows).</li><li>Architecture review, because those choices set the conventions others follow.</li><li><span class="sent" data-sid="87-0">Verifying proofs (test output, commands run, screenshots, reviewer comments).</span> <span class="sent" data-sid="87-1">If you can&#x27;t describe what the checks would miss, don&#x27;t ask for a 👍, you need a real review!</span></li><li><span class="sent" data-sid="88-0">Taking responsibility.</span> <span class="sent" data-sid="88-1">A person answers for every change that ships, whoever typed it.</span></li></ul></div>
+          <div class="col-zh"><ul><li>审计高危代码（计费系统、自动更新程序、CI 工作流）。</li><li>架构审查，因为架构选择会确立其他人后续遵循的规范。</li><li><span class="sent" data-sid="87-0">核验证据（测试输出、运行过的命令、截图、审查器评论）。</span><span class="sent" data-sid="87-1">如果你连“自动化检查可能会漏掉什么”都说不清楚，就别急着找人点 👍，你需要一次真正的人工审查！</span></li><li><span class="sent" data-sid="88-0">承担责任。</span><span class="sent" data-sid="88-1">无论代码是谁敲出来的，每一项上线的变更都必须由具体的人来负责。</span></li></ul></div>
+        </div>
+
+        <div class="bilingual-row row-heading" id="sec-89">
+          <div class="col-en"><h2>Team context</h2></div>
+          <div class="col-zh"><h2>团队上下文（Team context）</h2></div>
+        </div>
+
+    <div class="bilingual-row" id="b-90">
+      <div class="col-en"><p><span class="sent" data-sid="90-0">Code review has always served the dual purpose of communicating codebase changes.</span> <span class="sent" data-sid="90-1">Reading the diff of a colleague&#x27;s change is how people usually understand what has changed, and how the codebase works.</span> <span class="sent" data-sid="90-2">If the bulk of the reading is done by machines, what becomes the way to learn the codebase?</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="90-0">代码审查一直以来都承担着同步代码库变更的双重职责。</span><span class="sent" data-sid="90-1">阅读同事变更的 diff，通常是大家了解“改了什么”以及“代码库如何运作”的方式。</span><span class="sent" data-sid="90-2">如果绝大部分阅读工作都由机器完成了，那么人类又该如何学习代码库呢？</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-91">
+      <div class="col-en"><p><span class="sent" data-sid="91-0">We don&#x27;t have any formal mechanism for this.</span> <span class="sent" data-sid="91-1">No member of the team has a full mental model of Claude Code in their head, nor do we think anyone needs to.</span> <span class="sent" data-sid="91-2">Rather, when anyone wants to learn about a piece of the codebase, they ask Claude to generate an explainer about that exact slice.</span> <span class="sent" data-sid="91-3">It only takes a few minutes and the explainer is always up to date.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="91-0">对此我们并没有什么正式机制。</span><span class="sent" data-sid="91-1">团队里没有任何人的脑子里装有 Claude Code 的完整心智模型，我们也不认为有人需要这样做。</span><span class="sent" data-sid="91-2">相反，每当有人想了解代码库中的某一部分时，他们就会让 Claude 针对那一小块代码生成一份解释文档（explainer）。</span><span class="sent" data-sid="91-3">这只需要几分钟，而且生成的解释始终是最新的。</span></p></div>
+    </div>
+
+        <figure class="figure-row" id="b-92">
+          <a href="/images/posts/claude-code-review-bilingual/figure-f.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="/images/posts/claude-code-review-bilingual/figure-f.jpg" alt="FIG F: If machines do most of the reading, how does anyone learn the code?" loading="lazy">
+          </a>
+          <figcaption>
+            <span class="fig-en">FIG F: If machines do most of the reading, how does anyone learn the code?</span>
+            <span class="fig-zh">图 F：如果大部分代码都是机器在读，人们怎么学习代码？（If machines do most of the reading, how does anyone learn the code?）</span>
+          </figcaption>
+        </figure>
+
+    <div class="bilingual-row" id="b-93">
+      <div class="col-en"><p>For some of us, we go the extra step and have Claude generate a mini artifact that visualizes this area and teaches it in our preferred style.</p></div>
+      <div class="col-zh"><p>我们中有些人还会更进一步，让 Claude 生成一个小型交互式产物（mini artifact），将该区域可视化，并按照我们喜欢的风格进行讲解。</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-94">
+      <div class="col-en"><p><span class="sent" data-sid="94-0">This is a better way to focus our human attention than reading trivial diffs line by line, which teaches you very little (e.g. a one-line copy change).</span> <span class="sent" data-sid="94-1">Creating an explainer about the module you&#x27;re going to change teaches you a lot.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="94-0">比起逐行阅读琐碎的 diff（比如改了一行文案，那几乎学不到任何东西），这种方式能更有效地聚焦人类的注意力。</span><span class="sent" data-sid="94-1">针对你即将修改的模块生成一份解释文档，能让你学到很多。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-95">
+      <div class="col-en"><p>Plus, we&#x27;re generally open by default, working in open Slack channels, and seeing what others are building as they build it.</p></div>
+      <div class="col-zh"><p>此外，我们总体上默认保持开放透明，在公开的 Slack 频道中协作，随时能看到其他人在构建什么。</p></div>
+    </div>
+
+        <div class="bilingual-row row-heading" id="sec-96">
+          <div class="col-en"><h2>&quot;You land it, you own it&quot;</h2></div>
+          <div class="col-zh"><h2>“你合并，你负责”（You land it, you own it）</h2></div>
+        </div>
+
+    <div class="bilingual-row" id="b-97">
+      <div class="col-en"><p><span class="sent" data-sid="97-0">If you merge a small or medium change, and something still goes wrong, the general expectation is that you usually fix it yourself.</span> <span class="sent" data-sid="97-1">There are a few reasons why this doesn&#x27;t spiral out of control:</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="97-0">如果你合并了一个中小型变更，而上线后还是出了问题，通常的预期是你自己去修复它。</span><span class="sent" data-sid="97-1">这种做法之所以不会失控，有几个原因：</span></p></div>
+    </div>
+
+        <div class="bilingual-row row-list">
+          <div class="col-en"><ul><li>Small changes that are easy to review, debug, and revert.</li><li>Everything can be reverted. Feature flags, reverts, and staged rollouts can reverse most mistakes in minutes.</li><li>Blast radius sets the bar. More expensive code gets more eyes and validation.</li><li>Regressions are surfaced quickly by telemetry and internal usage.</li><li><span class="sent" data-sid="102-0">It&#x27;s not a blame game.</span> <span class="sent" data-sid="102-1">The person who fixes the issue owns it because they have the most context.</span> <span class="sent" data-sid="102-2">Incident reviews consider the system.</span></li><li><span class="sent" data-sid="103-0">Plus, much of the team shares responsibilities by working in open channels.</span> <span class="sent" data-sid="103-1">Anyone can see what others are building, join in on the conversation, or have Claude look for gaps.</span> <span class="sent" data-sid="103-2">Feedback also comes from non-code owners.</span> <span class="sent" data-sid="103-3">That openness is a big part of why quality stays high without a gate on every line.</span></li></ul></div>
+          <div class="col-zh"><ul><li>小步变更，易于审查、调试和回滚。</li><li>一切皆可回滚。功能开关、Git 回滚和分阶段发布能在几分钟内撤销绝大多数错误。</li><li>影响半径（blast radius）决定门槛。代价越高的代码，获得的关注和验证就越多。</li><li>遥测监控（telemetry）和内部高强度使用能够迅速暴露回归问题。</li><li><span class="sent" data-sid="102-0">这不是一场互相甩锅的游戏。</span><span class="sent" data-sid="102-1">修复问题的人负责跟进，因为他们拥有最充分的上下文。</span><span class="sent" data-sid="102-2">故障复盘关注的也是系统本身（而非个人）。</span></li><li><span class="sent" data-sid="103-0">此外，团队的大部分成员通过在公开频道中协作来分担责任。</span><span class="sent" data-sid="103-1">任何人都可以看到别人在做什么、加入讨论，或者让 Claude 帮忙查找疏漏。</span><span class="sent" data-sid="103-2">反馈也同样来自非代码所有者。</span><span class="sent" data-sid="103-3">这种开放性，正是我们在不对每一行代码都设关卡的情况下仍能保持高质量的重要原因。</span></li></ul></div>
+        </div>
+
+        <div class="bilingual-row row-heading" id="sec-104">
+          <div class="col-en"><h2>Changing course</h2></div>
+          <div class="col-zh"><h2>及时转向（Changing course）</h2></div>
+        </div>
+
+    <div class="bilingual-row" id="b-105">
+      <div class="col-en"><p><span class="sent" data-sid="105-0">With agents, it is cheap to start new work, but sometimes you shouldn&#x27;t.</span> <span class="sent" data-sid="105-1">This typically arises when someone in the channel calls out the proposed change as an invalid path (citing previous decisions or suggesting a better path), and the author either closes the PR or changes the implementation.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="105-0">有了智能体，开启一项新工作的成本很低，但有时你其实不该这么做。</span><span class="sent" data-sid="105-1">这种情况通常发生在：频道里有人指出提议的变更是一条走不通的路径（比如引用过往决策或建议更好的方案），于是作者要么直接关闭 PR，要么修改实现方式。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-106">
+      <div class="col-en"><p><span class="sent" data-sid="106-0">Because it was easy to write the code in the first place, it doesn&#x27;t feel like a loss to close the PR.</span> <span class="sent" data-sid="106-1">The key is to pivot early in the thread, instead of waiting until the end to make a blocking comment on a finalized PR.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="106-0">正因为一开始写这些代码很容易，关闭 PR 也就不会让人觉得心疼或有所损失。</span><span class="sent" data-sid="106-1">关键在于尽早在讨论串中及时转向，而不是等到最后才在一个已经定稿的 PR 上留下阻塞性的审查意见。</span></p></div>
+    </div>
+
+        <div class="bilingual-row row-heading" id="sec-107">
+          <div class="col-en"><h2>How to implement</h2></div>
+          <div class="col-zh"><h2>如何落地实施</h2></div>
+        </div>
+
+    <div class="bilingual-row" id="b-108">
+      <div class="col-en"><p>Most of the components of this approach are already available to your team.</p></div>
+      <div class="col-zh"><p>这套方法中的绝大多数组件，你的团队现在就已经可以使用了。</p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-109">
+      <div class="col-en"><p><strong>Before the pull request</strong></p></div>
+      <div class="col-zh"><p>在发起 Pull Request 之前</p></div>
+    </div>
+
+        <div class="bilingual-row row-list">
+          <div class="col-en"><ul><li>Give the agent a checklist of checks it can run. List these checks in a short CLAUDE.md file</li><li>Set up the agent to call formatters and linters via hooks</li><li>Run /code-review and /security-review locally or have a new-context subagent review the changes</li><li>Create a REVIEW.md, and use it to track recurring review issues</li></ul></div>
+          <div class="col-zh"><ul><li>给智能体一份它可以运行的检查清单，并将这些检查列在一个简短的 CLAUDE.md 文件中</li><li>配置智能体通过 hooks 自动调用格式化工具（formatters）和代码检查工具（linters）</li><li>在本地运行 /code-review 和 /security-review，或让一个拥有全新上下文的 subagent 审查变更</li><li>创建一个 REVIEW.md 文件，并用它记录反复出现的审查问题</li></ul></div>
+        </div>
+
+    <div class="bilingual-row" id="b-114">
+      <div class="col-en"><p><strong>On every pull request</strong></p></div>
+      <div class="col-zh"><p>在每一个 Pull Request 上</p></div>
+    </div>
+
+        <div class="bilingual-row row-list">
+          <div class="col-en"><ul><li>Enforce CI</li><li>Update your PR template with &quot;Testing&quot;, &quot;Risk&quot; and &quot;How to revert&quot;</li><li>On one repo, add an AI reviewer (Code Review for Claude Code, or the Claude Code GitHub Action), and iterate on your REVIEW.md for a few weeks before rolling it out to more repos.</li><li>Add an automated security review</li><li>Require that all review threads be resolved before merging</li><li>Apply review rigor according to risk: a quick pass for routine changes, and a thorough review for high-risk areas (where bugs are expensive). Code Review has Quick, Standard and Deep levels.</li><li>Limit the number of review rounds, and after a few rounds, just review the new diff.</li></ul></div>
+          <div class="col-zh"><ul><li>强制执行 CI 检查</li><li>更新你的 PR 模板，加入“测试方法（Testing）”、“风险（Risk）”和“如何回滚（How to revert）”</li><li>先在一个代码库上引入 AI 审查器（Code Review for Claude Code 或 Claude Code GitHub Action），花几周时间迭代完善你的 REVIEW.md，然后再推广到更多代码库。</li><li>添加自动化安全审查</li><li>要求所有审查讨论串在合并前必须全部解决（resolved）</li><li>根据风险分级施加审查力度：常规变更快速通过，高风险区域（Bug 代价高昂的地方）进行彻底审查。Code Review 提供 Quick、Standard 和 Deep 三个级别。</li><li>限制审查轮次，几轮之后仅审查新增的 diff。</li></ul></div>
+        </div>
+
+    <div class="bilingual-row" id="b-122">
+      <div class="col-en"><p><strong>Approval</strong></p></div>
+      <div class="col-zh"><p>审批（Approval）</p></div>
+    </div>
+
+        <div class="bilingual-row row-list">
+          <div class="col-en"><ul><li>Define risk levels, which are set based on the change, not the author. Start strict, and progressively relax as you see evidence.</li><li>Reserve lenient approval paths for trusted authors.</li><li>Bot approvals cannot be used to satisfy a required approval. Dismiss any approvals when new commits are pushed.</li><li>Designate humans as the approvers for code and policies controlling auth, billing, CI, and release workflows, as well as installers. Use CODEOWNERS and branch protection for this.</li></ul></div>
+          <div class="col-zh"><ul><li>定义风险等级，且风险等级基于“变更内容”而非“作者”来设定。初期从严，随着证据积累再逐步放宽。</li><li>将较宽松的审批路径保留给受信任的作者。</li><li>机器人（Bot）的批准不能用于满足必需的审批要求。当有新的 commit 推送时，撤销此前的批准。</li><li>为控制身份认证（auth）、计费（billing）、CI、发布工作流以及安装程序的代码和策略指定人类审批者。使用 CODEOWNERS 和分支保护（branch protection）来实现这一点。</li></ul></div>
+        </div>
+
+    <div class="bilingual-row" id="b-127">
+      <div class="col-en"><p><strong>Merging and post-merge</strong></p></div>
+      <div class="col-zh"><p>合并与合并后（Merging and post-merge）</p></div>
+    </div>
+
+        <div class="bilingual-row row-list">
+          <div class="col-en"><ul><li>Set up a merge queue</li><li>Experiment with feature flags</li><li>Launch to internal users first</li><li>Roll out in stages</li><li>Create a one-step revert mechanism</li><li>Build a set of evals by logging incidents and reverts</li><li>Rescore the reviewer any time you change its prompts, tools or model</li><li>Track human effort, using reverts and incident rates as guardrails</li></ul></div>
+          <div class="col-zh"><ul><li>搭建合并队列（merge queue）</li><li>尝试使用功能开关（feature flags）</li><li>优先面向内部用户发布</li><li>分阶段逐步放量（roll out in stages）</li><li>建立一键回滚机制</li><li>通过记录故障和回滚来构建一套评估集（evals）</li><li>每当你更改审查器的提示词（prompts）、工具或模型时，重新对其跑分评估</li><li>追踪人类投入精力，并将回滚率和故障率作为护栏指标</li></ul></div>
+        </div>
+
+        <div class="bilingual-row row-heading" id="sec-136">
+          <div class="col-en"><h2><strong>Where this is headed</strong></h2></div>
+          <div class="col-zh"><h2>未来的方向</h2></div>
+        </div>
+
+    <div class="bilingual-row" id="b-137">
+      <div class="col-en"><p><span class="sent" data-sid="137-0">Code Review was announced with the intention that the final approval decision would still be made by a human.</span> <span class="sent" data-sid="137-1">All the product does is post its findings.</span> <span class="sent" data-sid="137-2">But in our own repos, we are going further: Owners are deciding which low-risk changes can be merged automatically when the automated checks pass.</span> <span class="sent" data-sid="137-3">And this boundary will continue to evolve.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="137-0">Code Review 发布时的初衷，仍然是让人类做出最终的批准决定。</span><span class="sent" data-sid="137-1">该产品所做的只是发布它的审查发现。</span><span class="sent" data-sid="137-2">但在我们自己的代码库中，我们走得更远：代码所有者正在决定，当自动化检查全部通过时，哪些低风险变更可以自动合并。</span><span class="sent" data-sid="137-3">而且这一边界还会继续演进。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-138">
+      <div class="col-en"><p><span class="sent" data-sid="138-0">So whenever our reviewers miss something, we ask ourselves what wasn&#x27;t in the model&#x27;s context, and turn that into a CLAUDE.md file, a skill or a new check.</span> <span class="sent" data-sid="138-1">And we haven&#x27;t changed our goal: To reduce the amount of human effort per change while keeping our revert rate no higher than it is now.</span></p></div>
+      <div class="col-zh"><p><span class="sent" data-sid="138-0">因此，每当我们的审查器漏掉某些问题时，我们就会反问自己“当时模型的上下文里缺少了什么”，然后将其转化为一份 CLAUDE.md 文件、一个 skill 或一项新的检查。</span><span class="sent" data-sid="138-1">而我们的目标从未改变：在保持回滚率不高于当前水平的前提下，减少每次变更所需的人类精力。</span></p></div>
+    </div>
+
+    <div class="bilingual-row" id="b-139">
+      <div class="col-en"><p>So if you also allow agents to create pull requests, please let us know what checks you&#x27;ve automated, what requires a human, and what we&#x27;re getting wrong.</p></div>
+      <div class="col-zh"><p>所以，如果你也允许智能体创建 Pull Request，欢迎告诉我们你们自动化了哪些检查、哪些地方仍然需要人类把关，以及我们哪里做错了。</p></div>
+    </div>
+
+    <div class="bilingual-row row-meta-note" id="b-140">
+      <div class="col-en"><p><em>A rewrite of our original </em><a href="https://claude.dev/blog/solving-code-review-at-anthropic/" target="_blank" rel="noopener noreferrer">article</a><em> and checked with Pangram.</em></p></div>
+      <div class="col-zh"><p>本文为原文的重写版本，并已通过 Pangram 检测。</p></div>
+    </div>
+
+    </article>
+  </main>
+
+  <script>
+    // Progress bar
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const pct = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
+      document.getElementById('progress-bar').style.width = Math.min(100, Math.max(0, pct)) + '%';
+    });
+
+    // TOC toggle
+    const tocBtn = document.getElementById('toc-btn');
+    const tocDrawer = document.getElementById('toc-drawer');
+    tocBtn.addEventListener('click', () => tocDrawer.classList.toggle('open'));
+
+    // Mode switch
+    document.querySelectorAll('#mode-group button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#mode-group button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.classList.remove('mode-en', 'mode-zh');
+        if (btn.dataset.mode === 'en') document.body.classList.add('mode-en');
+        if (btn.dataset.mode === 'zh') document.body.classList.add('mode-zh');
+      });
+    });
+
+    // Font size switch
+    document.querySelectorAll('#font-group button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#font-group button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.documentElement.style.setProperty('--font-size', btn.dataset.size);
+      });
+    });
+
+    // Theme switch
+    document.querySelectorAll('#theme-group button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#theme-group button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.setAttribute('data-theme', btn.dataset.theme);
+      });
+    });
+
+    // Sentence cross-highlight (hover & click-to-pin)
+    let pinnedSid = null;
+    const clearBtn = document.getElementById('clear-pin');
+
+    function setHighlight(sid, cls, on) {
+      if (!sid) return;
+      document.querySelectorAll(`.sent[data-sid="${sid}"]`).forEach(el => {
+        el.classList.toggle(cls, on);
+      });
+    }
+
+    document.addEventListener('mouseover', e => {
+      const s = e.target.closest('.sent');
+      if (s) setHighlight(s.dataset.sid, 'hl', true);
+    });
+    document.addEventListener('mouseout', e => {
+      const s = e.target.closest('.sent');
+      if (s) setHighlight(s.dataset.sid, 'hl', false);
+    });
+    document.addEventListener('click', e => {
+      const s = e.target.closest('.sent');
+      if (!s || e.target.tagName === 'A') return;
+      const sid = s.dataset.sid;
+      if (pinnedSid === sid) {
+        setHighlight(pinnedSid, 'pinned', false);
+        pinnedSid = null;
+        clearBtn.style.display = 'none';
+      } else {
+        if (pinnedSid) setHighlight(pinnedSid, 'pinned', false);
+        pinnedSid = sid;
+        setHighlight(pinnedSid, 'pinned', true);
+        clearBtn.style.display = 'inline';
+      }
+    });
+    clearBtn.addEventListener('click', () => {
+      if (pinnedSid) setHighlight(pinnedSid, 'pinned', false);
+      pinnedSid = null;
+      clearBtn.style.display = 'none';
+    });
+  </script>
+</body>
+</html>

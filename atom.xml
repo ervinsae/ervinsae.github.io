@@ -10,7 +10,26 @@
   <rights>All rights reserved 2026, Ervin Zhang</rights>
   <subtitle>真正的强者是认清了生活的本质，并且去热爱他的人。</subtitle>
   <title>Ervin</title>
-  <updated>2026-12-07T03:03:45.018Z</updated>
+  <updated>2026-12-07T07:26:09.541Z</updated>
+  <entry>
+    <author>
+      <name>Ervin Zhang</name>
+    </author>
+    <category term="技术" scheme="https://ervinsae.github.io/categories/%E6%8A%80%E6%9C%AF/"/>
+    <category term="AI" scheme="https://ervinsae.github.io/tags/AI/"/>
+    <category term="工程效率" scheme="https://ervinsae.github.io/tags/%E5%B7%A5%E7%A8%8B%E6%95%88%E7%8E%87/"/>
+    <category term="Claude Code" scheme="https://ervinsae.github.io/tags/Claude-Code/"/>
+    <category term="代码审查" scheme="https://ervinsae.github.io/tags/%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5/"/>
+    <content>
+      <![CDATA[<p>本文收录《How the Claude Code team does code review》的中英对照稿。文章介绍 Claude Code 团队如何分层审查代码变更、验证审查工具，并把人工注意力留给需要判断的地方。</p><!--more--><p>对照稿依据 Addy Osmani 的 X 文章整理，可逐句高亮，也可切换为仅中文或仅英文。 <a href="https://x.com/addyosmani/status/2114604912520921136">X 原帖</a> · <a href="https://claude.dev/blog/solving-code-review-at-anthropic/">Anthropic 工程博客</a></p><p><a href="/reading/claude-code-review-bilingual/">打开全屏中英对照阅读器</a></p><iframe src="/reading/claude-code-review-bilingual/" title="Claude Code 团队如何做代码审查，中英对照阅读器" loading="lazy" width="100%" height="760" style="height: 82vh; min-height: 420px; border: 1px solid #e2e8f0;" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>]]>
+    </content>
+    <id>https://ervinsae.github.io/2026/12/07/2026-12-07-claude-code-review-bilingual/</id>
+    <link href="https://ervinsae.github.io/2026/12/07/2026-12-07-claude-code-review-bilingual/"/>
+    <published>2026-12-07T10:00:00.000Z</published>
+    <summary>智能体把代码变更的数量提上来后，Claude Code 团队如何安排自动审查、人工把关和回滚？这份中英对照保留了原稿的逐句高亮和配图。</summary>
+    <title>Claude Code 团队如何做代码审查（中英对照）</title>
+    <updated>2026-12-07T07:26:09.541Z</updated>
+  </entry>
   <entry>
     <author>
       <name>Ervin Zhang</name>
@@ -28,7 +47,7 @@
     <published>2026-12-07T00:00:00.000Z</published>
     <summary>当实现变便宜，团队的瓶颈就转向验证、决策和止损。Addy Osmani 从工厂电气化谈起，讨论如何让 AI 智能体承担更大的任务。</summary>
     <title>你的野心，才是 AI 智能体的瓶颈</title>
-    <updated>2026-12-07T03:03:45.018Z</updated>
+    <updated>2026-12-07T07:26:09.541Z</updated>
   </entry>
   <entry>
     <author>
@@ -47,7 +66,7 @@
     <published>2026-11-02T00:00:00.000Z</published>
     <summary>读 Dan Koe 的“一天重启”方法，最值得带走的不是一句豪言，而是看见旧习惯在保护什么，选择新的方向，再用日常行动和反馈慢慢验证。</summary>
     <title>改变人生，先看清自己每天在重复什么</title>
-    <updated>2026-12-07T03:03:45.018Z</updated>
+    <updated>2026-12-07T07:26:09.541Z</updated>
   </entry>
   <entry>
     <author>
@@ -65,7 +84,7 @@
     <published>2026-10-21T00:00:00.000Z</published>
     <summary>辅导作业中的冲突，往往来自大人已有经验与孩子现场推导的差距。原文从思考、动机、工作记忆与练习机制，讨论如何给孩子恰当的支持。</summary>
     <title>万字长文，讲透辅导孩子做作业的第一性原理</title>
-    <updated>2026-12-07T03:03:45.018Z</updated>
+    <updated>2026-12-07T07:26:09.541Z</updated>
   </entry>
   <entry>
     <author>
@@ -84,7 +103,7 @@
     <published>2026-09-28T00:00:00.000Z</published>
     <summary>从孩子的行为往下看，我们会遇见能力、关系与家庭氛围。借助“根、干、枝、叶”的比喻，重新理解青春期的沟通、边界，以及父母能从哪里开始改变。</summary>
     <title>育儿的根在哪里：读懂孩子，也重新理解自己</title>
-    <updated>2026-12-07T03:03:45.018Z</updated>
+    <updated>2026-12-07T07:26:09.541Z</updated>
   </entry>
   <entry>
     <author>
@@ -103,7 +122,7 @@
     <published>2026-09-22T00:00:00.000Z</published>
     <summary>一篇旧文把社交写成了位置、策略与博弈；更可持续的理解是：先创造价值，再尊重边界，用清晰沟通建立可复利的信任。</summary>
     <title>社交的底层，不是拿捏，而是价值与边界</title>
-    <updated>2026-12-07T03:03:45.018Z</updated>
+    <updated>2026-12-07T07:26:09.541Z</updated>
   </entry>
   <entry>
     <author>
@@ -122,7 +141,7 @@
     <published>2026-08-10T00:00:00.000Z</published>
     <summary>真正值得关注的不是一句“国产替代”，而是 AI、编译器和专用芯片正在让算力竞争的重心从生态适配转向产能供给。</summary>
     <title>国产 AI 芯片的机会，不只是“替代英伟达”</title>
-    <updated>2026-12-07T03:03:45.018Z</updated>
+    <updated>2026-12-07T07:26:09.541Z</updated>
   </entry>
   <entry>
     <author>
@@ -140,7 +159,7 @@
     <published>2026-07-25T00:00:00.000Z</published>
     <summary>世上有一条永恒不变的法则.当你不在乎 你就得到;当你变好 你才会遇到更好的。</summary>
     <title>当你变好，你才会遇到更好的</title>
-    <updated>2026-12-07T03:03:45.018Z</updated>
+    <updated>2026-12-07T07:26:09.541Z</updated>
   </entry>
   <entry>
     <author>
@@ -158,7 +177,7 @@
     <published>2026-07-03T00:00:00.000Z</published>
     <summary>这张“人性的第一性原理”图真正有价值的地方，不是把情绪简单归因，而是提醒我们：很多表层状态背后都有更底层的结构原因。</summary>
     <title>人性的第一性原理：别急着处理情绪，先找到它从哪里来</title>
-    <updated>2026-12-07T03:03:45.018Z</updated>
+    <updated>2026-12-07T07:26:09.541Z</updated>
   </entry>
   <entry>
     <author>
@@ -176,7 +195,7 @@
     <published>2026-06-20T00:00:00.000Z</published>
     <summary>在斯坦福毕业演讲里，皮查伊没有大谈 AI 趋势，反而讲了一个逃课去拉斯维加斯的故事，以及三个他用了几十年的判断准则。</summary>
     <title>皮查伊没多聊 AI，但这三个判断更值得记住</title>
-    <updated>2026-12-07T03:03:45.018Z</updated>
+    <updated>2026-12-07T07:26:09.540Z</updated>
   </entry>
   <entry>
     <author>
@@ -195,7 +214,7 @@
     <published>2026-06-19T00:00:00.000Z</published>
     <summary>《经济学人》年度封面的价值，不在于神神叨叨地“押中未来”，而在于它把分散的宏观变量压缩成一张可讨论、可拆解、可验证的趋势地图。</summary>
     <title>别把《经济学人》封面当预言书，它更像趋势压缩包</title>
-    <updated>2026-12-07T03:03:45.017Z</updated>
+    <updated>2026-12-07T07:26:09.540Z</updated>
   </entry>
   <entry>
     <author>
@@ -214,7 +233,7 @@
     <published>2026-06-15T00:00:00.000Z</published>
     <summary>Satya Nadella 关于 AI 时代企业形态的文章，真正值得关注的不是“选哪个模型”，而是公司能不能把人的判断、流程和隐性知识沉淀成持续复利的学习回路。</summary>
     <title>AI时代公司的新护城河：不是模型，而是学习回路</title>
-    <updated>2026-12-07T03:03:45.017Z</updated>
+    <updated>2026-12-07T07:26:09.540Z</updated>
   </entry>
   <entry>
     <author>
@@ -233,7 +252,7 @@
     <published>2026-06-03T00:00:00.000Z</published>
     <summary>随机森林听起来像一个复杂算法，但本质上很像“多问几位朋友再投票”：让很多棵各有视角的决策树一起判断，用群体意见抵消单棵树的偏见。</summary>
     <title>随机森林算法：用“周末吃饭投票”讲清楚它为什么靠谱</title>
-    <updated>2026-12-07T03:03:45.017Z</updated>
+    <updated>2026-12-07T07:26:09.540Z</updated>
   </entry>
   <entry>
     <author>
@@ -252,7 +271,7 @@
     <published>2026-05-29T00:00:00.000Z</published>
     <summary>multica-ai/andrej-karpathy-skills 真正想解决的不是“让 AI 更会写代码”，而是让编码 Agent 在动手之前先理解、先验证、少假设、少扩张，把工程判断重新放回流程里。</summary>
     <title>Andrej Karpathy Skills：把 AI 编程从“会写代码”拉回到“会做工程”</title>
-    <updated>2026-12-07T03:03:45.017Z</updated>
+    <updated>2026-12-07T07:26:09.540Z</updated>
   </entry>
   <entry>
     <author>
@@ -271,7 +290,7 @@
     <published>2026-05-24T00:00:00.000Z</published>
     <summary>Multi-Agent 的难点不是把 Agent 数量堆上去，而是把上下文、工具权限、消息通信和协调者职责拆成可控的工程边界。</summary>
     <title>从 Claude Code 看 Multi-Agent 怎么构建</title>
-    <updated>2026-12-07T03:03:45.017Z</updated>
+    <updated>2026-12-07T07:26:09.540Z</updated>
   </entry>
   <entry>
     <author>
@@ -289,7 +308,7 @@
     <published>2026-05-24T00:00:00.000Z</published>
     <summary>Multi-Agent 不是把人类团队分工机械复制给模型；它真正有价值的地方，是在 Harness 里做上下文隔离、风险分层和结果收敛。</summary>
     <title>Multi-Agent 不该被神化：真正重要的是上下文隔离</title>
-    <updated>2026-12-07T03:03:45.017Z</updated>
+    <updated>2026-12-07T07:26:09.540Z</updated>
   </entry>
   <entry>
     <author>
@@ -305,7 +324,7 @@
     <published>2026-05-23T00:00:00.000Z</published>
     <summary>Agent 负责理解目标、拆解任务和调用工具，Harness 负责给它边界、流程和校验；两者不是同一层概念，而是能力内核与工程护栏的关系。</summary>
     <title>AI Agent 和 Harness：能力内核与工程护栏</title>
-    <updated>2026-12-07T03:03:45.017Z</updated>
+    <updated>2026-12-07T07:26:09.540Z</updated>
   </entry>
   <entry>
     <author>
@@ -324,7 +343,7 @@
     <published>2026-05-20T00:00:00.000Z</published>
     <summary>真正有价值的 AI 工程化，不是给程序员多配一个聊天窗口，而是把需求、设计、编码、测试、发布和运维逐步改造成一条可复用、可审计、可迭代的 AI 增强流水线。</summary>
     <title>AI工程化：怎么把传统软件开发流程改造成一条AI增强流水线</title>
-    <updated>2026-12-07T03:03:45.017Z</updated>
+    <updated>2026-12-07T07:26:09.540Z</updated>
   </entry>
   <entry>
     <author>
@@ -332,8 +351,8 @@
     </author>
     <category term="技术" scheme="https://ervinsae.github.io/categories/%E6%8A%80%E6%9C%AF/"/>
     <category term="AI" scheme="https://ervinsae.github.io/tags/AI/"/>
-    <category term="Agent" scheme="https://ervinsae.github.io/tags/Agent/"/>
     <category term="GPT" scheme="https://ervinsae.github.io/tags/GPT/"/>
+    <category term="Agent" scheme="https://ervinsae.github.io/tags/Agent/"/>
     <category term="工程效率" scheme="https://ervinsae.github.io/tags/%E5%B7%A5%E7%A8%8B%E6%95%88%E7%8E%87/"/>
     <content>
       <![CDATA[<p>最近看到一条帖子，主题很抓人：<strong>一个 Plus 账号不够用，一个 Pro 账号又经常闲着，于是用 CLIProxyAPI 把多个账号组成本地代理池给 Codex 用。</strong></p><p>如果只看表面，这像是在讲一个“3 分钟就能搭起来”的小技巧；但我觉得它真正值得聊的，不是教程本身，而是它背后的工程思路：<strong>当模型入口越来越多、账号形态越来越杂时，真正有价值的事情，不是再开一个入口，而是把这些入口组织成一个稳定可控的能力层。</strong></p><p>很多人会把“代理池”理解成简单轮询，甚至直接联想到“中转站”。但对个人开发者或者小团队来说，更实际的意义其实是：<strong>把分散、零碎、时好时坏的模型访问能力，重新收束成一个本地可控的统一出口。</strong></p><!--more--><h2 id="为什么这个思路会打动人"><a href="#为什么这个思路会打动人" class="headerlink" title="为什么这个思路会打动人"></a>为什么这个思路会打动人</h2><p>原因其实很现实。</p><p>今天很多人手里不只一个 AI 入口：</p><ul><li>有的是网页版订阅</li><li>有的是 CLI 工具附带的额度</li><li>有的是不同模型产品的 Pro &#x2F; Plus 账号</li><li>有的是团队里偶尔空闲的订阅资源</li></ul><p>这些能力单独看都能用，但一旦进入真实工作流，问题就来了：</p><ul><li>某个入口今天快、明天慢</li><li>某个账号今天额度吃满、明天恢复</li><li>不同工具对接不同账号，切换成本很高</li><li>自动化脚本、Agent、CLI 工具很难优雅地共用这些入口</li></ul><p>所以“本地代理池”这个思路吸引人的地方，不是它神奇，而是它解决了一个很朴素的问题：</p><blockquote><p><strong>怎么把原本分散的 AI 访问方式，变成一个可复用、可切换、可容灾的统一接口。</strong></p></blockquote><p>这才是它真正的价值。</p><h2 id="它本质上在做什么"><a href="#它本质上在做什么" class="headerlink" title="它本质上在做什么"></a>它本质上在做什么</h2><p>从原理上看，这类方案其实不复杂。</p><p>大致就是：</p><p><code>客户端 / Agent / CLI -&gt; 本地代理层 -&gt; 多个上游模型账号或入口</code></p><p>代理层负责的事情一般包括：</p><ul><li>统一请求入口</li><li>选择可用上游</li><li>失败重试或切换</li><li>对不同客户端屏蔽上游差异</li><li>在本地保留一定的可观测性和控制权</li></ul><p>如果你把它放到传统工程语境里理解，它一点也不新。</p><p>它更像是一个很轻量的：</p><ul><li>gateway</li><li>router</li><li>load balancer</li><li>provider abstraction layer</li></ul><p>只是这一次，被组织的对象不再是数据库、副本节点或者微服务，而是<strong>模型能力入口</strong>。</p><p>所以它吸引人的地方，不是“代理”这两个字，而是它把 AI 使用方式往工程化推了一步。</p><h2 id="真正适合它的，不是“薅”，而是工作流"><a href="#真正适合它的，不是“薅”，而是工作流" class="headerlink" title="真正适合它的，不是“薅”，而是工作流"></a>真正适合它的，不是“薅”，而是工作流</h2><p>我对这类方案最强烈的一个判断是：</p><p><strong>它更适合工作流，而不是炫技。</strong></p><p>如果只是手动打开网页聊几句，其实没有必要给自己再加一层代理。增加一层，就多一层故障点。</p><p>但一旦你进入下面这些场景，这一层就开始有意义了：</p><h3 id="1-你在跑长任务"><a href="#1-你在跑长任务" class="headerlink" title="1. 你在跑长任务"></a>1. 你在跑长任务</h3><p>比如 Codex、Hermes、OpenClaw 这类 Agent 或 CLI 工具，一旦进入长任务、批量任务或者自动化任务，对稳定入口的依赖会明显提高。</p><p>这时候，代理池的价值不是“更酷”，而是：</p><ul><li>某个上游挂了，不至于整个任务直接断掉</li><li>某个账号额度满了，可以切到另一个入口</li><li>同一个本地地址可以服务多个自动化流程</li></ul><h3 id="2-你有多个模型入口，但不想频繁切配置"><a href="#2-你有多个模型入口，但不想频繁切配置" class="headerlink" title="2. 你有多个模型入口，但不想频繁切配置"></a>2. 你有多个模型入口，但不想频繁切配置</h3><p>这是最常见的真实需求。</p><p>你可能同时有网页端、CLI 端、不同 provider 的 key、不同工具自己的认证方式。最烦的不是没有入口，而是<strong>入口太多，且每个入口都要手工维护。</strong></p><p>本地代理层的价值，是把这些复杂度折叠掉，让上层工具只认一个接口。</p><h3 id="3-你开始把-AI-当成基础设施，而不是玩具"><a href="#3-你开始把-AI-当成基础设施，而不是玩具" class="headerlink" title="3. 你开始把 AI 当成基础设施，而不是玩具"></a>3. 你开始把 AI 当成基础设施，而不是玩具</h3><p>一旦你开始把 AI 放进自己的日常开发流，比如：</p><ul><li>代码生成</li><li>批量摘要</li><li>文档整理</li><li>PR review</li><li>研究和信息检索</li></ul><p>你会越来越在意三件事：</p><ul><li>稳定性</li><li>可切换性</li><li>可控性</li></ul><p>而代理池，本质上就是在补这三点。</p><h2 id="但它也有非常明确的边界"><a href="#但它也有非常明确的边界" class="headerlink" title="但它也有非常明确的边界"></a>但它也有非常明确的边界</h2><p>这里我想把话说得更直接一点：</p><p><strong>本地 GPT 代理池是个好思路，但别把它误解成长期稳固、无成本、无风险的万能基础设施。</strong></p><p>它至少有四个绕不过去的问题。</p><h3 id="1-上游始终不是你控制的"><a href="#1-上游始终不是你控制的" class="headerlink" title="1. 上游始终不是你控制的"></a>1. 上游始终不是你控制的</h3><p>你能控制的是本地代理层，但你控制不了上游账号策略、额度策略、风控策略和产品策略。</p><p>也就是说，你自己做了一个“稳定入口”，不代表上游真的稳定。</p><h3 id="2-条款和风控风险不能假装不存在"><a href="#2-条款和风控风险不能假装不存在" class="headerlink" title="2. 条款和风控风险不能假装不存在"></a>2. 条款和风控风险不能假装不存在</h3><p>如果这类方案只是用于个人实验、本地开发和内部效率提升，问题还相对可控。</p><p>但如果把它直接理解成“我可以顺手开个公开中转站”，那就很容易踩到条款、账号安全和风控问题。</p><p>所以我的建议很明确：</p><ul><li><strong>个人使用可以研究</strong></li><li><strong>小范围内部使用要谨慎</strong></li><li><strong>公开商用中转不要轻易碰</strong></li></ul><p>这不是技术问题，是风险问题。</p><h3 id="3-你只是把复杂度换了个位置"><a href="#3-你只是把复杂度换了个位置" class="headerlink" title="3. 你只是把复杂度换了个位置"></a>3. 你只是把复杂度换了个位置</h3><p>很多人以为加了代理层，复杂度就消失了。其实不是。</p><p>复杂度只是从“客户端配置很多”变成了：</p><ul><li>代理层怎么维护</li><li>错误怎么观测</li><li>认证怎么保管</li><li>切换策略怎么定义</li><li>故障时怎么回退</li></ul><p>所以这件事真正适合的是：<strong>愿意自己维护一层基础设施的人。</strong></p><h3 id="4-对个人来说，维护成本可能大于收益"><a href="#4-对个人来说，维护成本可能大于收益" class="headerlink" title="4. 对个人来说，维护成本可能大于收益"></a>4. 对个人来说，维护成本可能大于收益</h3><p>如果你只是偶尔用一下 GPT，最便宜的方案往往不是“自己折腾一层代理池”，而是减少入口数量，保留一个最稳的默认路径。</p><p>别为了一个看起来很强的架构，把自己变成系统管理员。</p><h2 id="我更认同的理解：这是一种“模型编排”的雏形"><a href="#我更认同的理解：这是一种“模型编排”的雏形" class="headerlink" title="我更认同的理解：这是一种“模型编排”的雏形"></a>我更认同的理解：这是一种“模型编排”的雏形</h2><p>如果把视角再拉高一点，我觉得“本地 GPT 代理池”最有启发的地方，是它已经有一点<strong>模型编排层</strong>的味道了。</p><p>以前我们讨论模型，大多还停留在“选哪个模型”“用哪个客户端”“买哪个订阅”。</p><p>但下一步真正有意思的问题，其实是：</p><ul><li>不同入口怎么协调</li><li>不同模型怎么分工</li><li>不同账号怎么容灾</li><li>工具层怎么只面向统一接口</li></ul><p>一旦进入这个阶段，问题就不再只是“会不会调用模型”，而是“会不会组织模型能力”。</p><p>这也是为什么我觉得这条帖子值得写成博客。</p><p>它表面上在讲一个几分钟能搭起来的小方案，背后真正值得看的，是一种越来越清晰的趋势：</p><p><strong>AI 使用正在从“找一个入口”走向“组织一层能力”。</strong></p><h2 id="最后一句"><a href="#最后一句" class="headerlink" title="最后一句"></a>最后一句</h2><p>如果你问我，这类本地代理池值不值得折腾，我的答案是：</p><ul><li><strong>如果你已经有多个 AI 入口，而且在跑真实工作流，值得试</strong></li><li><strong>如果你只是想跟风搭一个“听起来很厉害”的结构，没必要</strong></li></ul><p>它最有价值的地方，从来不是“多账号轮询”这几个字。</p><p>而是你开始意识到：<strong>真正决定效率上限的，不只是模型本身，而是你有没有把模型能力组织成一个稳定、可复用、可切换的系统。</strong></p><h2 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h2><ul><li>原帖：<a href="https://x.com/eternityspring/status/2045347538278990321">https://x.com/eternityspring/status/2045347538278990321</a></li><li>补充说明帖：<a href="https://x.com/eternityspring/status/2045347710606426448">https://x.com/eternityspring/status/2045347710606426448</a></li></ul>]]>
@@ -343,7 +362,7 @@
     <published>2026-04-18T00:00:00.000Z</published>
     <summary>看完一条关于“3 分钟搭本地 GPT 代理池”的帖子后，我更在意的不是教程本身，而是它背后那种把零散模型入口重新组织成可用能力的思路。</summary>
     <title>本地 GPT 代理池：它真正有价值的，不是“多账号轮询”</title>
-    <updated>2026-12-07T03:03:45.017Z</updated>
+    <updated>2026-12-07T07:26:09.540Z</updated>
   </entry>
   <entry>
     <author>
@@ -362,25 +381,6 @@
     <published>2026-04-14T00:00:00.000Z</published>
     <summary>看完一篇对比 OpenClaw 和 Hermes 的文章后，我的结论很简单：它们都属于通用 Agent，但一个更偏入口与控制面，一个更偏执行循环与经验沉淀。</summary>
     <title>OpenClaw vs Hermes：两个通用 Agent，重点不在同一层</title>
-    <updated>2026-12-07T03:03:45.017Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Ervin Zhang</name>
-    </author>
-    <category term="技术" scheme="https://ervinsae.github.io/categories/%E6%8A%80%E6%9C%AF/"/>
-    <category term="AI" scheme="https://ervinsae.github.io/tags/AI/"/>
-    <category term="Superpowers" scheme="https://ervinsae.github.io/tags/Superpowers/"/>
-    <category term="效率" scheme="https://ervinsae.github.io/tags/%E6%95%88%E7%8E%87/"/>
-    <category term="工作流" scheme="https://ervinsae.github.io/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81/"/>
-    <content>
-      <![CDATA[<p>最近越来越多人喜欢用一个词来形容 AI 带来的变化：<strong>superpowers</strong>。</p><p>这个词很容易让人误解。因为一说“超能力”，很多人脑子里浮现出来的，还是那种很抓眼球的画面：一句提示词生成一个页面、几分钟写完一个脚本、十分钟做完一份 PPT、张口就给出一套看上去很完整的方案。</p><p>这些当然很惊艳，但如果只把 superpowers 理解成“原来 AI 能一下子帮我多干很多活”，那其实还是低估了这件事。</p><p>我现在越来越倾向于把它理解成另一层意思：</p><blockquote><p><strong>AI 时代真正的超能力，不是单次产出的魔术感，而是你能不能把模型能力稳定接进自己的判断、工作流和交付系统里。</strong></p></blockquote><p>这两者表面看起来都在用 AI，本质上却完全不是一回事。</p><!--more--><h2 id="为什么很多人明明已经在用-AI，却还没有获得“超能力”"><a href="#为什么很多人明明已经在用-AI，却还没有获得“超能力”" class="headerlink" title="为什么很多人明明已经在用 AI，却还没有获得“超能力”"></a>为什么很多人明明已经在用 AI，却还没有获得“超能力”</h2><p>因为大部分人现在对 AI 的使用方式，仍然停留在“临时外包一段脑力劳动”。</p><p>比如：</p><ul><li>写一段文案，让它先帮忙起个草稿</li><li>遇到一个代码报错，让它先给排查建议</li><li>做一个方案，让它帮忙列大纲</li><li>看一篇文章，让它帮忙总结</li></ul><p>这些都没问题，而且确实有价值。</p><p>但如果使用方式始终停留在这里，它更像是一个<strong>随叫随到、质量时好时坏的助理</strong>，而不是你的 superpower。</p><p>问题的关键在于：</p><ul><li>它能不能融入你稳定的工作方式</li><li>它能不能持续复用你已经形成的判断框架</li><li>它能不能降低你每次从零开始的成本</li><li>它能不能真的提高交付质量，而不只是提高“看起来很快”的错觉</li></ul><p>如果不能，那它带来的更多只是“加速感”，不是“能力升级”。</p><h2 id="真正的-superpowers，通常不是“更会问”，而是“更会组织能力”"><a href="#真正的-superpowers，通常不是“更会问”，而是“更会组织能力”" class="headerlink" title="真正的 superpowers，通常不是“更会问”，而是“更会组织能力”"></a>真正的 superpowers，通常不是“更会问”，而是“更会组织能力”</h2><p>很多关于 AI 的讨论，会把重点全部放在 prompt 上。</p><p>当然，提问方式重要。但我觉得现在已经越来越明显：</p><blockquote><p><strong>提示词不是最核心的壁垒，组织能力才是。</strong></p></blockquote><p>所谓组织能力，至少包括四层。</p><h3 id="1-组织自己的判断"><a href="#1-组织自己的判断" class="headerlink" title="1. 组织自己的判断"></a>1. 组织自己的判断</h3><p>AI 最大的问题从来都不是“没内容”，而是“太容易给出看上去像内容的东西”。</p><p>这意味着你必须有自己的判断骨架。</p><p>比如你让 AI 帮你写文章、做产品方案、评估技术路线，如果你自己没有最基本的判断标准，那最后得到的东西很可能只是：</p><ul><li>结构完整</li><li>措辞顺滑</li><li>但没有真正观点</li><li>没有取舍</li><li>没有重点</li></ul><p>真正有用的方式不是让 AI 替你判断，而是：</p><ul><li>你先给出判断方向</li><li>让它帮你扩展、压缩、改写、比较</li><li>再由你做最后的决策和取舍</li></ul><p>也就是说，<strong>AI 放大的首先应该是你的判断力，而不是替代你的判断力。</strong></p><h3 id="2-组织自己的上下文"><a href="#2-组织自己的上下文" class="headerlink" title="2. 组织自己的上下文"></a>2. 组织自己的上下文</h3><p>为什么同一个模型，有人用起来像神，有人用起来像玩具？</p><p>一个很重要的原因是：有人是在“每次聊天”，有人是在“积累上下文资产”。</p><p>真正有价值的用户，会不断沉淀：</p><ul><li>自己的偏好</li><li>常用模板</li><li>判断原则</li><li>工作项目背景</li><li>文章风格</li><li>常见任务的输入输出格式</li></ul><p>这些东西一旦沉淀下来，AI 的边际价值会快速放大。</p><p>因为它不再每次都要猜：</p><ul><li>你是谁</li><li>你想要什么</li><li>你喜欢什么风格</li><li>你做这件事的边界是什么</li></ul><p>这也是为什么我越来越觉得，未来高频使用 AI 的人，核心资产不会只是提示词，而是：</p><blockquote><p><strong>上下文管理能力。</strong></p></blockquote><p>谁更会管理自己的上下文，谁就更容易获得稳定复利。</p><h3 id="3-组织自己的工作流"><a href="#3-组织自己的工作流" class="headerlink" title="3. 组织自己的工作流"></a>3. 组织自己的工作流</h3><p>单点用 AI 和把 AI 接进工作流，是两回事。</p><p>前者是：</p><ul><li>想起来就用一下</li><li>解决一个局部问题</li><li>用完即走</li></ul><p>后者是：</p><ul><li>知道每一步哪些事应该交给 AI</li><li>知道哪些地方必须保留人工判断</li><li>知道什么输入能提高结果质量</li><li>知道如何把输出直接接进下游动作</li></ul><p>比如写一篇文章，低阶用法可能是：</p><ul><li>让 AI 帮忙写初稿</li></ul><p>但更高阶的用法是：</p><ul><li>先让 AI 帮你拆主题</li><li>再让它列出争议点和误区</li><li>再让它补事实、例子和对比维度</li><li>再让它按你的风格压缩成正文</li><li>最后你自己做观点校准和删改</li></ul><p>这时候 AI 不再只是“生成器”，而是工作流里的一个稳定节点。</p><p>这种能力一旦形成，效率提升就不是 20%、30% 了，而是很多任务会直接从“懒得做”变成“可以快速做完并且质量还不错”。</p><h3 id="4-组织自己的交付系统"><a href="#4-组织自己的交付系统" class="headerlink" title="4. 组织自己的交付系统"></a>4. 组织自己的交付系统</h3><p>superpowers 最后一定会落到“交付”上。</p><p>因为你最终不是为了和 AI 聊得开心，而是为了让结果真的能用：</p><ul><li>一篇文章能不能发</li><li>一段代码能不能跑</li><li>一个设计能不能落地</li><li>一个需求能不能上线</li><li>一个分析能不能拿去决策</li></ul><p>所以真正有价值的，不是“AI 帮我搞出一个差不多的东西”，而是：</p><blockquote><p><strong>AI 帮我把交付的时间、成本和试错率都降下来。</strong></p></blockquote><p>这背后需要的不是会几个神 prompt，而是你有没有能力把：</p><ul><li>输入格式化</li><li>过程模块化</li><li>产出可验证</li><li>错误可修复</li></ul><p>这套东西建立起来。</p><h2 id="AI-时代，哪些能力会变得更值钱"><a href="#AI-时代，哪些能力会变得更值钱" class="headerlink" title="AI 时代，哪些能力会变得更值钱"></a>AI 时代，哪些能力会变得更值钱</h2><p>如果把 superpowers 说得更现实一点，我觉得未来最值钱的不是“最懂模型的人”，而是下面这几类人。</p><h3 id="1-能把模糊问题变成清晰任务的人"><a href="#1-能把模糊问题变成清晰任务的人" class="headerlink" title="1. 能把模糊问题变成清晰任务的人"></a>1. 能把模糊问题变成清晰任务的人</h3><p>AI 很擅长解决清晰问题，但大多数真实世界的问题，一开始都不清晰。</p><p>所以最稀缺的能力不是“执行”，而是：</p><ul><li>定义问题</li><li>缩小范围</li><li>明确目标</li><li>拆成可执行步骤</li></ul><p>谁能把模糊需求拆成清晰任务，谁就能更好地驱动 AI。</p><h3 id="2-能做最后判断的人"><a href="#2-能做最后判断的人" class="headerlink" title="2. 能做最后判断的人"></a>2. 能做最后判断的人</h3><p>AI 会让信息变得更便宜，也会让“看起来像答案的东西”更泛滥。</p><p>因此真正稀缺的东西反而是：</p><ul><li>判断什么是重点</li><li>判断什么值得做</li><li>判断什么不该做</li><li>判断哪个方向长期更优</li></ul><p>换句话说，AI 会放大判断的价值，而不是削弱它。</p><h3 id="3-能把结果接进现实系统的人"><a href="#3-能把结果接进现实系统的人" class="headerlink" title="3. 能把结果接进现实系统的人"></a>3. 能把结果接进现实系统的人</h3><p>很多人以为 AI 的核心是生成内容。</p><p>但商业里真正有价值的是：</p><ul><li>能不能接到团队流程里</li><li>能不能接到产品里</li><li>能不能接到组织协作里</li><li>能不能接到真实业务动作里</li></ul><p>谁能把 AI 结果接进现实系统，谁就不是“会用工具的人”，而是在创造新的生产方式。</p><h2 id="普通人怎么获得自己的-superpowers"><a href="#普通人怎么获得自己的-superpowers" class="headerlink" title="普通人怎么获得自己的 superpowers"></a>普通人怎么获得自己的 superpowers</h2><p>我觉得不用把这件事想得太玄。</p><p>如果你今天就想开始，最实用的方式其实只有三步。</p><h3 id="第一步：先固定一个高频场景"><a href="#第一步：先固定一个高频场景" class="headerlink" title="第一步：先固定一个高频场景"></a>第一步：先固定一个高频场景</h3><p>不要一上来就想“全面 AI 化”。</p><p>先选一个你每周都在重复做的事情，比如：</p><ul><li>写文章</li><li>写周报</li><li>做方案</li><li>查资料</li><li>写代码</li><li>做产品需求拆解</li></ul><p>一个场景先打透，比十个场景都浅尝辄止有用得多。</p><h3 id="第二步：把这个场景拆成固定流程"><a href="#第二步：把这个场景拆成固定流程" class="headerlink" title="第二步：把这个场景拆成固定流程"></a>第二步：把这个场景拆成固定流程</h3><p>比如写文章，不要只说“让 AI 帮我写”。</p><p>可以拆成：</p><ol><li>定主题</li><li>列论点</li><li>补充例子和反例</li><li>组织结构</li><li>压缩成成稿</li><li>自己审稿</li></ol><p>一旦流程固定，AI 的效果会明显稳定很多。</p><h3 id="第三步：把偏好和标准沉淀下来"><a href="#第三步：把偏好和标准沉淀下来" class="headerlink" title="第三步：把偏好和标准沉淀下来"></a>第三步：把偏好和标准沉淀下来</h3><p>比如你可以固定这些东西：</p><ul><li>你喜欢的文章风格</li><li>你不喜欢的表达方式</li><li>你常写的结构模板</li><li>你做分析时最看重的维度</li><li>你做技术方案时的判断原则</li></ul><p>这些东西会慢慢变成你的“外挂系统”。</p><p>当别人每次都从零开始时，你已经开始吃复利了。</p><h2 id="我理解的-superpowers，本质上不是“更像机器”，而是“更像一个能放大自己的系统”"><a href="#我理解的-superpowers，本质上不是“更像机器”，而是“更像一个能放大自己的系统”" class="headerlink" title="我理解的 superpowers，本质上不是“更像机器”，而是“更像一个能放大自己的系统”"></a>我理解的 superpowers，本质上不是“更像机器”，而是“更像一个能放大自己的系统”</h2><p>很多人谈 AI 时，会不自觉把目标变成：</p><ul><li>更快</li><li>更多</li><li>更自动化</li></ul><p>这当然没错，但还不够。</p><p>我更认同的一种理解是：</p><blockquote><p><strong>superpowers 不是让你变成一台更高效的机器，而是让你拥有一个可以不断放大自己的外部系统。</strong></p></blockquote><p>这个系统会帮你：</p><ul><li>降低启动成本</li><li>延长认知带宽</li><li>减少重复劳动</li><li>提高表达质量</li><li>更快把想法变成结果</li></ul><p>它不是替你活，而是让你原本就有的能力，更容易变成现实输出。</p><p>这才是我理解里更接近本质的 superpowers。</p><h2 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h2><p>如果把 AI 时代的变化压缩成一句话，我会更愿意这么说：</p><blockquote><p><strong>真正的超能力，不是你让 AI 替你做了多少事，而是你有没有能力把 AI 变成自己稳定、可复用、可积累的一部分。</strong></p></blockquote><p>会问问题当然重要，但那只是起点。</p><p>更关键的是：</p><ul><li>你能不能定义问题</li><li>你能不能组织上下文</li><li>你能不能搭建工作流</li><li>你能不能把结果真正变成交付</li></ul><p>谁先完成这一步，谁拿到的就不是一个“新工具”，而是一种新的个人杠杆。</p>]]>
-    </content>
-    <id>https://ervinsae.github.io/2026/04/10/Superpowers%EF%BC%9AAI%E6%97%B6%E4%BB%A3%EF%BC%8C%E7%9C%9F%E6%AD%A3%E7%9A%84%E8%B6%85%E8%83%BD%E5%8A%9B%E6%98%AF%E4%BB%80%E4%B9%88/</id>
-    <link href="https://ervinsae.github.io/2026/04/10/Superpowers%EF%BC%9AAI%E6%97%B6%E4%BB%A3%EF%BC%8C%E7%9C%9F%E6%AD%A3%E7%9A%84%E8%B6%85%E8%83%BD%E5%8A%9B%E6%98%AF%E4%BB%80%E4%B9%88/"/>
-    <published>2026-04-10T00:00:00.000Z</published>
-    <summary>AI 时代真正的超能力，不是会不会写 Prompt，而是能不能把模型能力稳定接进自己的判断、工作流和交付系统里。</summary>
-    <title>Superpowers：AI时代，真正的超能力是什么</title>
-    <updated>2026-12-07T03:03:45.020Z</updated>
+    <updated>2026-12-07T07:26:09.540Z</updated>
   </entry>
 </feed>
