@@ -10,7 +10,25 @@
   <rights>All rights reserved 2026, Ervin Zhang</rights>
   <subtitle>真正的强者是认清了生活的本质，并且去热爱他的人。</subtitle>
   <title>Ervin</title>
-  <updated>2026-12-07T07:26:09.541Z</updated>
+  <updated>2026-12-19T08:19:00.829Z</updated>
+  <entry>
+    <author>
+      <name>Ervin Zhang</name>
+    </author>
+    <category term="技术" scheme="https://ervinsae.github.io/categories/%E6%8A%80%E6%9C%AF/"/>
+    <category term="AI" scheme="https://ervinsae.github.io/tags/AI/"/>
+    <category term="工程效率" scheme="https://ervinsae.github.io/tags/%E5%B7%A5%E7%A8%8B%E6%95%88%E7%8E%87/"/>
+    <category term="AI Agent" scheme="https://ervinsae.github.io/tags/AI-Agent/"/>
+    <content>
+      <![CDATA[<p>有一次发完博客，我打开 Vercel，新文章已经在首页了。再打开 GitHub Pages，排在第一位的还是上一篇。</p><p>这两个站点用的是同一份静态文件。要是只看了第一个网址，我大概就关掉电脑了。</p><p>读到 Elad Gil 对 2027 年的预测时，我又想起了这件小事。他在标题里用了“十倍”这个很醒目的数字。拿发博客来说，从敲下第一个字到读者看到文章，这段时间里，到底哪一步能快十倍？</p><!--more--><h2 id="同一个模型，两种进度"><a href="#同一个模型，两种进度" class="headerlink" title="同一个模型，两种进度"></a>同一个模型，两种进度</h2><p>Elad Gil 在 12 月 17 日发表了<a href="https://blog.eladgil.com/p/ai-10x-in-2027">《AI 10X in 2027》</a>。<a href="https://www.hubwiz.com/blog/elad-gil-ai-10x-acceleration-2027/">Hubwiz 的中文编译版</a>把他对不同领域的预测放在了一起。他在开头就提醒读者，这些预测可能有不少会落空。</p><p>Gil 想象中的 2027 年，有些行业会突然觉得 AI 好用了。他把这种变化比作一条条先平缓、再陡升的 S 曲线。不同的行业，会在不同的时间点走到陡坡上。标题里的“十倍”说的是他对这种变化速度的预期，放到每个人的工时表上，得另算一笔账。</p><p>他认为，模型能力增长得很快，人们对这些能力的了解落后了一截，把它们用进日常工作还要再晚一些。他把前一段距离叫作理解上的差距，后一段叫作部署上的差距。</p><p>举个例子。一个开发者上次试用 AI 时，它连项目都跑不起来。半年后，工具已经能自己复现问题、改代码、执行测试了，他还只用它解释报错。换一道以前做不出来的题再试一次，他就有机会更新自己的判断。</p><p>另一位开发者每天都在用它改代码。可一到发版，他仍然要找人确认测的是哪个安装包，翻聊天记录找验收结论，再问一句能不能发。这些信息散在几个人手里。把模型换成更新的版本，它也没法凭空知道大家最后同意的是哪一版。</p><p>两个人都可能觉得 AI 没帮自己省多少时间。对第一个人来说，值得花半小时重试一下老问题。对第二个人来说，更有用的是把验收结论和对应的安装包放在一起。</p><h2 id="写稿快十倍，发文能快多少"><a href="#写稿快十倍，发文能快多少" class="headerlink" title="写稿快十倍，发文能快多少"></a>写稿快十倍，发文能快多少</h2><p>假设一篇短文从动笔到上线要 60 分钟，写初稿花 30 分钟，核对出处、校稿、处理配图和检查线上页面再花 30 分钟。为了方便算账，先假定这些事依次做。</p><p>现在 AI 用 3 分钟写完初稿。写稿快了十倍，读者等了 33 分钟。就算再换一个模型，能在一瞬间交出稿子，最多也只能再省 3 分钟。</p><p>可要是原来那 30 分钟里，有 10 分钟花在逐个打开页面、确认图片有没有加载、检查首页链接能不能点进去呢？</p><p>这时候，写一个检查脚本，可能比继续调提示词划算。至于原作者说的是预测还是事实，中文转述有没有把“可能”写成“一定”，省下来的时间正好可以拿来仔细读一遍原文。</p><h2 id="多几个-Agent，能不能早点发现问题"><a href="#多几个-Agent，能不能早点发现问题" class="headerlink" title="多几个 Agent，能不能早点发现问题"></a>多几个 Agent，能不能早点发现问题</h2><p>Gil 看好的一种变化，是让多个 AI 智能体（Agent）一起工作。他还专门吐槽了一下英文里常用的 swarm。这个词直译过来叫“蜂群”。用户想找几个帮手，一听这个名字，脑子里先冒出一窝黄蜂。</p><p>真要给这个博客找几个帮手，我会先翻出上次升级主题时的截图。</p><p>当时已经把主题从 Muse 切到了 Mist，页面上却还是熟悉的黑底站名，菜单也排在正中。查看网页源码，里面明明写着 Mist。两个版本都引用了同一个 <code>/css/main.css</code>，浏览器有可能继续用缓存里的旧样式。后来构建时给样式表地址加上了根据文件内容生成的版本号，样式一改，地址也会跟着变。</p><p>如果让三个 Agent 分别去读配置、查构建日志、看网页源码，它们完全可能给出一致的结论，主题已经切换成功。那张截图上的问题，谁也没看到。</p><p>这和开头两个站点更新不同步，是两件事。前一次要分别打开两个站点。这一次还得看浏览器到底加载了哪份样式，以及页面最后长什么样。</p><p><strong>要再加一个 Agent，我会让它打开浏览器，看看读者看到的页面。</strong></p><h2 id="如果由-AI-来挑工具"><a href="#如果由-AI-来挑工具" class="headerlink" title="如果由 AI 来挑工具"></a>如果由 AI 来挑工具</h2><p>Gil 还有一个挺有意思的预测。以后替我们挑选数据库、安排旅行的，可能越来越多地是 Agent。这么一来，设计工具时，还得考虑它会怎么选。</p><p>假如有两个发布工具。一个做了很漂亮的进度页，最后亮起一盏绿灯。另一个只返回一小段文字，里面写了目标版本、每个站点的网址、当前在线的版本和部署状态。</p><p>站在电脑前偶尔发一篇文章，绿灯很直观。把检查交给 Agent，第二个工具就方便多了。它能分清哪个站点还在更新，知道下一次该去查哪里。即使半路停下来，换个人接手，也不用从头再查一遍。</p><p>这倒给做产品的人提了一个很具体的问题。用户一眼就能看懂页面上的绿灯，替他办事的程序能说清楚，究竟是哪件事成功了吗？</p><h2 id="下次发文，记一下中途回来过几次"><a href="#下次发文，记一下中途回来过几次" class="headerlink" title="下次发文，记一下中途回来过几次"></a>下次发文，记一下中途回来过几次</h2><p>之前写<a href="/2026/05/20/2026-05-20-ai-engineering-workflow/">《AI 工程化》</a>时，我把软件开发从需求到上线逐段拆开，看 AI 能在哪些环节帮上忙。现在再看，还想在相邻的两步之间记一笔。</p><p>比如发这篇文章，从提交到两个网址都能打开，可能仍然要等几分钟。如果中间得回来刷新五次，最后发现封面路径写错了，那几分钟就一直惦记着这件事。如果可以关掉页面去做别的，只有某个站点迟迟没更新时才收到一条带着网址和版本号的提醒，同样几分钟，感受就很不一样。</p><p>所以，到了 2027 年再回头看这篇预测，除了算一算一篇文章多久能发出去，还有个数值得记下来。<strong>从定稿到读者看到文章，中间有几次非得我回来一趟？</strong></p>]]>
+    </content>
+    <id>https://ervinsae.github.io/2026/12/19/2026-12-19-elad-gil-ai-10x-2027/</id>
+    <link href="https://ervinsae.github.io/2026/12/19/2026-12-19-elad-gil-ai-10x-2027/"/>
+    <published>2026-12-19T00:00:00.000Z</published>
+    <summary>读 Elad Gil 对 2027 年的预测，想起一次博客发布。文章写完了，两个站点却只有一个能看到。AI 省下的时间，究竟去了哪里？</summary>
+    <title>AI 快了十倍，为什么上线还得等？</title>
+    <updated>2026-12-19T08:19:00.829Z</updated>
+  </entry>
   <entry>
     <author>
       <name>Ervin Zhang</name>
@@ -28,7 +46,7 @@
     <published>2026-12-07T10:00:00.000Z</published>
     <summary>智能体把代码变更的数量提上来后，Claude Code 团队如何安排自动审查、人工把关和回滚？这份中英对照保留了原稿的逐句高亮和配图。</summary>
     <title>Claude Code 团队如何做代码审查（中英对照）</title>
-    <updated>2026-12-07T07:26:09.541Z</updated>
+    <updated>2026-12-19T08:19:00.829Z</updated>
   </entry>
   <entry>
     <author>
@@ -47,7 +65,7 @@
     <published>2026-12-07T00:00:00.000Z</published>
     <summary>当实现变便宜，团队的瓶颈就转向验证、决策和止损。Addy Osmani 从工厂电气化谈起，讨论如何让 AI 智能体承担更大的任务。</summary>
     <title>你的野心，才是 AI 智能体的瓶颈</title>
-    <updated>2026-12-07T07:26:09.541Z</updated>
+    <updated>2026-12-19T08:19:00.829Z</updated>
   </entry>
   <entry>
     <author>
@@ -66,7 +84,7 @@
     <published>2026-11-02T00:00:00.000Z</published>
     <summary>读 Dan Koe 的“一天重启”方法，最值得带走的不是一句豪言，而是看见旧习惯在保护什么，选择新的方向，再用日常行动和反馈慢慢验证。</summary>
     <title>改变人生，先看清自己每天在重复什么</title>
-    <updated>2026-12-07T07:26:09.541Z</updated>
+    <updated>2026-12-19T08:19:00.829Z</updated>
   </entry>
   <entry>
     <author>
@@ -84,7 +102,7 @@
     <published>2026-10-21T00:00:00.000Z</published>
     <summary>辅导作业中的冲突，往往来自大人已有经验与孩子现场推导的差距。原文从思考、动机、工作记忆与练习机制，讨论如何给孩子恰当的支持。</summary>
     <title>万字长文，讲透辅导孩子做作业的第一性原理</title>
-    <updated>2026-12-07T07:26:09.541Z</updated>
+    <updated>2026-12-19T08:19:00.829Z</updated>
   </entry>
   <entry>
     <author>
@@ -103,7 +121,7 @@
     <published>2026-09-28T00:00:00.000Z</published>
     <summary>从孩子的行为往下看，我们会遇见能力、关系与家庭氛围。借助“根、干、枝、叶”的比喻，重新理解青春期的沟通、边界，以及父母能从哪里开始改变。</summary>
     <title>育儿的根在哪里：读懂孩子，也重新理解自己</title>
-    <updated>2026-12-07T07:26:09.541Z</updated>
+    <updated>2026-12-19T08:19:00.829Z</updated>
   </entry>
   <entry>
     <author>
@@ -122,7 +140,7 @@
     <published>2026-09-22T00:00:00.000Z</published>
     <summary>一篇旧文把社交写成了位置、策略与博弈；更可持续的理解是：先创造价值，再尊重边界，用清晰沟通建立可复利的信任。</summary>
     <title>社交的底层，不是拿捏，而是价值与边界</title>
-    <updated>2026-12-07T07:26:09.541Z</updated>
+    <updated>2026-12-19T08:19:00.829Z</updated>
   </entry>
   <entry>
     <author>
@@ -141,7 +159,7 @@
     <published>2026-08-10T00:00:00.000Z</published>
     <summary>真正值得关注的不是一句“国产替代”，而是 AI、编译器和专用芯片正在让算力竞争的重心从生态适配转向产能供给。</summary>
     <title>国产 AI 芯片的机会，不只是“替代英伟达”</title>
-    <updated>2026-12-07T07:26:09.541Z</updated>
+    <updated>2026-12-19T08:19:00.829Z</updated>
   </entry>
   <entry>
     <author>
@@ -159,7 +177,7 @@
     <published>2026-07-25T00:00:00.000Z</published>
     <summary>世上有一条永恒不变的法则.当你不在乎 你就得到;当你变好 你才会遇到更好的。</summary>
     <title>当你变好，你才会遇到更好的</title>
-    <updated>2026-12-07T07:26:09.541Z</updated>
+    <updated>2026-12-19T08:19:00.829Z</updated>
   </entry>
   <entry>
     <author>
@@ -177,7 +195,7 @@
     <published>2026-07-03T00:00:00.000Z</published>
     <summary>这张“人性的第一性原理”图真正有价值的地方，不是把情绪简单归因，而是提醒我们：很多表层状态背后都有更底层的结构原因。</summary>
     <title>人性的第一性原理：别急着处理情绪，先找到它从哪里来</title>
-    <updated>2026-12-07T07:26:09.541Z</updated>
+    <updated>2026-12-19T08:19:00.829Z</updated>
   </entry>
   <entry>
     <author>
@@ -195,7 +213,7 @@
     <published>2026-06-20T00:00:00.000Z</published>
     <summary>在斯坦福毕业演讲里，皮查伊没有大谈 AI 趋势，反而讲了一个逃课去拉斯维加斯的故事，以及三个他用了几十年的判断准则。</summary>
     <title>皮查伊没多聊 AI，但这三个判断更值得记住</title>
-    <updated>2026-12-07T07:26:09.540Z</updated>
+    <updated>2026-12-19T08:19:00.828Z</updated>
   </entry>
   <entry>
     <author>
@@ -214,7 +232,7 @@
     <published>2026-06-19T00:00:00.000Z</published>
     <summary>《经济学人》年度封面的价值，不在于神神叨叨地“押中未来”，而在于它把分散的宏观变量压缩成一张可讨论、可拆解、可验证的趋势地图。</summary>
     <title>别把《经济学人》封面当预言书，它更像趋势压缩包</title>
-    <updated>2026-12-07T07:26:09.540Z</updated>
+    <updated>2026-12-19T08:19:00.828Z</updated>
   </entry>
   <entry>
     <author>
@@ -233,7 +251,7 @@
     <published>2026-06-15T00:00:00.000Z</published>
     <summary>Satya Nadella 关于 AI 时代企业形态的文章，真正值得关注的不是“选哪个模型”，而是公司能不能把人的判断、流程和隐性知识沉淀成持续复利的学习回路。</summary>
     <title>AI时代公司的新护城河：不是模型，而是学习回路</title>
-    <updated>2026-12-07T07:26:09.540Z</updated>
+    <updated>2026-12-19T08:19:00.828Z</updated>
   </entry>
   <entry>
     <author>
@@ -252,7 +270,7 @@
     <published>2026-06-03T00:00:00.000Z</published>
     <summary>随机森林听起来像一个复杂算法，但本质上很像“多问几位朋友再投票”：让很多棵各有视角的决策树一起判断，用群体意见抵消单棵树的偏见。</summary>
     <title>随机森林算法：用“周末吃饭投票”讲清楚它为什么靠谱</title>
-    <updated>2026-12-07T07:26:09.540Z</updated>
+    <updated>2026-12-19T08:19:00.828Z</updated>
   </entry>
   <entry>
     <author>
@@ -271,7 +289,7 @@
     <published>2026-05-29T00:00:00.000Z</published>
     <summary>multica-ai/andrej-karpathy-skills 真正想解决的不是“让 AI 更会写代码”，而是让编码 Agent 在动手之前先理解、先验证、少假设、少扩张，把工程判断重新放回流程里。</summary>
     <title>Andrej Karpathy Skills：把 AI 编程从“会写代码”拉回到“会做工程”</title>
-    <updated>2026-12-07T07:26:09.540Z</updated>
+    <updated>2026-12-19T08:19:00.828Z</updated>
   </entry>
   <entry>
     <author>
@@ -290,7 +308,7 @@
     <published>2026-05-24T00:00:00.000Z</published>
     <summary>Multi-Agent 的难点不是把 Agent 数量堆上去，而是把上下文、工具权限、消息通信和协调者职责拆成可控的工程边界。</summary>
     <title>从 Claude Code 看 Multi-Agent 怎么构建</title>
-    <updated>2026-12-07T07:26:09.540Z</updated>
+    <updated>2026-12-19T08:19:00.828Z</updated>
   </entry>
   <entry>
     <author>
@@ -308,7 +326,7 @@
     <published>2026-05-24T00:00:00.000Z</published>
     <summary>Multi-Agent 不是把人类团队分工机械复制给模型；它真正有价值的地方，是在 Harness 里做上下文隔离、风险分层和结果收敛。</summary>
     <title>Multi-Agent 不该被神化：真正重要的是上下文隔离</title>
-    <updated>2026-12-07T07:26:09.540Z</updated>
+    <updated>2026-12-19T08:19:00.828Z</updated>
   </entry>
   <entry>
     <author>
@@ -324,7 +342,7 @@
     <published>2026-05-23T00:00:00.000Z</published>
     <summary>Agent 负责理解目标、拆解任务和调用工具，Harness 负责给它边界、流程和校验；两者不是同一层概念，而是能力内核与工程护栏的关系。</summary>
     <title>AI Agent 和 Harness：能力内核与工程护栏</title>
-    <updated>2026-12-07T07:26:09.540Z</updated>
+    <updated>2026-12-19T08:19:00.828Z</updated>
   </entry>
   <entry>
     <author>
@@ -343,7 +361,7 @@
     <published>2026-05-20T00:00:00.000Z</published>
     <summary>真正有价值的 AI 工程化，不是给程序员多配一个聊天窗口，而是把需求、设计、编码、测试、发布和运维逐步改造成一条可复用、可审计、可迭代的 AI 增强流水线。</summary>
     <title>AI工程化：怎么把传统软件开发流程改造成一条AI增强流水线</title>
-    <updated>2026-12-07T07:26:09.540Z</updated>
+    <updated>2026-12-19T08:19:00.828Z</updated>
   </entry>
   <entry>
     <author>
@@ -351,8 +369,8 @@
     </author>
     <category term="技术" scheme="https://ervinsae.github.io/categories/%E6%8A%80%E6%9C%AF/"/>
     <category term="AI" scheme="https://ervinsae.github.io/tags/AI/"/>
-    <category term="GPT" scheme="https://ervinsae.github.io/tags/GPT/"/>
     <category term="Agent" scheme="https://ervinsae.github.io/tags/Agent/"/>
+    <category term="GPT" scheme="https://ervinsae.github.io/tags/GPT/"/>
     <category term="工程效率" scheme="https://ervinsae.github.io/tags/%E5%B7%A5%E7%A8%8B%E6%95%88%E7%8E%87/"/>
     <content>
       <![CDATA[<p>最近看到一条帖子，主题很抓人：<strong>一个 Plus 账号不够用，一个 Pro 账号又经常闲着，于是用 CLIProxyAPI 把多个账号组成本地代理池给 Codex 用。</strong></p><p>如果只看表面，这像是在讲一个“3 分钟就能搭起来”的小技巧；但我觉得它真正值得聊的，不是教程本身，而是它背后的工程思路：<strong>当模型入口越来越多、账号形态越来越杂时，真正有价值的事情，不是再开一个入口，而是把这些入口组织成一个稳定可控的能力层。</strong></p><p>很多人会把“代理池”理解成简单轮询，甚至直接联想到“中转站”。但对个人开发者或者小团队来说，更实际的意义其实是：<strong>把分散、零碎、时好时坏的模型访问能力，重新收束成一个本地可控的统一出口。</strong></p><!--more--><h2 id="为什么这个思路会打动人"><a href="#为什么这个思路会打动人" class="headerlink" title="为什么这个思路会打动人"></a>为什么这个思路会打动人</h2><p>原因其实很现实。</p><p>今天很多人手里不只一个 AI 入口：</p><ul><li>有的是网页版订阅</li><li>有的是 CLI 工具附带的额度</li><li>有的是不同模型产品的 Pro &#x2F; Plus 账号</li><li>有的是团队里偶尔空闲的订阅资源</li></ul><p>这些能力单独看都能用，但一旦进入真实工作流，问题就来了：</p><ul><li>某个入口今天快、明天慢</li><li>某个账号今天额度吃满、明天恢复</li><li>不同工具对接不同账号，切换成本很高</li><li>自动化脚本、Agent、CLI 工具很难优雅地共用这些入口</li></ul><p>所以“本地代理池”这个思路吸引人的地方，不是它神奇，而是它解决了一个很朴素的问题：</p><blockquote><p><strong>怎么把原本分散的 AI 访问方式，变成一个可复用、可切换、可容灾的统一接口。</strong></p></blockquote><p>这才是它真正的价值。</p><h2 id="它本质上在做什么"><a href="#它本质上在做什么" class="headerlink" title="它本质上在做什么"></a>它本质上在做什么</h2><p>从原理上看，这类方案其实不复杂。</p><p>大致就是：</p><p><code>客户端 / Agent / CLI -&gt; 本地代理层 -&gt; 多个上游模型账号或入口</code></p><p>代理层负责的事情一般包括：</p><ul><li>统一请求入口</li><li>选择可用上游</li><li>失败重试或切换</li><li>对不同客户端屏蔽上游差异</li><li>在本地保留一定的可观测性和控制权</li></ul><p>如果你把它放到传统工程语境里理解，它一点也不新。</p><p>它更像是一个很轻量的：</p><ul><li>gateway</li><li>router</li><li>load balancer</li><li>provider abstraction layer</li></ul><p>只是这一次，被组织的对象不再是数据库、副本节点或者微服务，而是<strong>模型能力入口</strong>。</p><p>所以它吸引人的地方，不是“代理”这两个字，而是它把 AI 使用方式往工程化推了一步。</p><h2 id="真正适合它的，不是“薅”，而是工作流"><a href="#真正适合它的，不是“薅”，而是工作流" class="headerlink" title="真正适合它的，不是“薅”，而是工作流"></a>真正适合它的，不是“薅”，而是工作流</h2><p>我对这类方案最强烈的一个判断是：</p><p><strong>它更适合工作流，而不是炫技。</strong></p><p>如果只是手动打开网页聊几句，其实没有必要给自己再加一层代理。增加一层，就多一层故障点。</p><p>但一旦你进入下面这些场景，这一层就开始有意义了：</p><h3 id="1-你在跑长任务"><a href="#1-你在跑长任务" class="headerlink" title="1. 你在跑长任务"></a>1. 你在跑长任务</h3><p>比如 Codex、Hermes、OpenClaw 这类 Agent 或 CLI 工具，一旦进入长任务、批量任务或者自动化任务，对稳定入口的依赖会明显提高。</p><p>这时候，代理池的价值不是“更酷”，而是：</p><ul><li>某个上游挂了，不至于整个任务直接断掉</li><li>某个账号额度满了，可以切到另一个入口</li><li>同一个本地地址可以服务多个自动化流程</li></ul><h3 id="2-你有多个模型入口，但不想频繁切配置"><a href="#2-你有多个模型入口，但不想频繁切配置" class="headerlink" title="2. 你有多个模型入口，但不想频繁切配置"></a>2. 你有多个模型入口，但不想频繁切配置</h3><p>这是最常见的真实需求。</p><p>你可能同时有网页端、CLI 端、不同 provider 的 key、不同工具自己的认证方式。最烦的不是没有入口，而是<strong>入口太多，且每个入口都要手工维护。</strong></p><p>本地代理层的价值，是把这些复杂度折叠掉，让上层工具只认一个接口。</p><h3 id="3-你开始把-AI-当成基础设施，而不是玩具"><a href="#3-你开始把-AI-当成基础设施，而不是玩具" class="headerlink" title="3. 你开始把 AI 当成基础设施，而不是玩具"></a>3. 你开始把 AI 当成基础设施，而不是玩具</h3><p>一旦你开始把 AI 放进自己的日常开发流，比如：</p><ul><li>代码生成</li><li>批量摘要</li><li>文档整理</li><li>PR review</li><li>研究和信息检索</li></ul><p>你会越来越在意三件事：</p><ul><li>稳定性</li><li>可切换性</li><li>可控性</li></ul><p>而代理池，本质上就是在补这三点。</p><h2 id="但它也有非常明确的边界"><a href="#但它也有非常明确的边界" class="headerlink" title="但它也有非常明确的边界"></a>但它也有非常明确的边界</h2><p>这里我想把话说得更直接一点：</p><p><strong>本地 GPT 代理池是个好思路，但别把它误解成长期稳固、无成本、无风险的万能基础设施。</strong></p><p>它至少有四个绕不过去的问题。</p><h3 id="1-上游始终不是你控制的"><a href="#1-上游始终不是你控制的" class="headerlink" title="1. 上游始终不是你控制的"></a>1. 上游始终不是你控制的</h3><p>你能控制的是本地代理层，但你控制不了上游账号策略、额度策略、风控策略和产品策略。</p><p>也就是说，你自己做了一个“稳定入口”，不代表上游真的稳定。</p><h3 id="2-条款和风控风险不能假装不存在"><a href="#2-条款和风控风险不能假装不存在" class="headerlink" title="2. 条款和风控风险不能假装不存在"></a>2. 条款和风控风险不能假装不存在</h3><p>如果这类方案只是用于个人实验、本地开发和内部效率提升，问题还相对可控。</p><p>但如果把它直接理解成“我可以顺手开个公开中转站”，那就很容易踩到条款、账号安全和风控问题。</p><p>所以我的建议很明确：</p><ul><li><strong>个人使用可以研究</strong></li><li><strong>小范围内部使用要谨慎</strong></li><li><strong>公开商用中转不要轻易碰</strong></li></ul><p>这不是技术问题，是风险问题。</p><h3 id="3-你只是把复杂度换了个位置"><a href="#3-你只是把复杂度换了个位置" class="headerlink" title="3. 你只是把复杂度换了个位置"></a>3. 你只是把复杂度换了个位置</h3><p>很多人以为加了代理层，复杂度就消失了。其实不是。</p><p>复杂度只是从“客户端配置很多”变成了：</p><ul><li>代理层怎么维护</li><li>错误怎么观测</li><li>认证怎么保管</li><li>切换策略怎么定义</li><li>故障时怎么回退</li></ul><p>所以这件事真正适合的是：<strong>愿意自己维护一层基础设施的人。</strong></p><h3 id="4-对个人来说，维护成本可能大于收益"><a href="#4-对个人来说，维护成本可能大于收益" class="headerlink" title="4. 对个人来说，维护成本可能大于收益"></a>4. 对个人来说，维护成本可能大于收益</h3><p>如果你只是偶尔用一下 GPT，最便宜的方案往往不是“自己折腾一层代理池”，而是减少入口数量，保留一个最稳的默认路径。</p><p>别为了一个看起来很强的架构，把自己变成系统管理员。</p><h2 id="我更认同的理解：这是一种“模型编排”的雏形"><a href="#我更认同的理解：这是一种“模型编排”的雏形" class="headerlink" title="我更认同的理解：这是一种“模型编排”的雏形"></a>我更认同的理解：这是一种“模型编排”的雏形</h2><p>如果把视角再拉高一点，我觉得“本地 GPT 代理池”最有启发的地方，是它已经有一点<strong>模型编排层</strong>的味道了。</p><p>以前我们讨论模型，大多还停留在“选哪个模型”“用哪个客户端”“买哪个订阅”。</p><p>但下一步真正有意思的问题，其实是：</p><ul><li>不同入口怎么协调</li><li>不同模型怎么分工</li><li>不同账号怎么容灾</li><li>工具层怎么只面向统一接口</li></ul><p>一旦进入这个阶段，问题就不再只是“会不会调用模型”，而是“会不会组织模型能力”。</p><p>这也是为什么我觉得这条帖子值得写成博客。</p><p>它表面上在讲一个几分钟能搭起来的小方案，背后真正值得看的，是一种越来越清晰的趋势：</p><p><strong>AI 使用正在从“找一个入口”走向“组织一层能力”。</strong></p><h2 id="最后一句"><a href="#最后一句" class="headerlink" title="最后一句"></a>最后一句</h2><p>如果你问我，这类本地代理池值不值得折腾，我的答案是：</p><ul><li><strong>如果你已经有多个 AI 入口，而且在跑真实工作流，值得试</strong></li><li><strong>如果你只是想跟风搭一个“听起来很厉害”的结构，没必要</strong></li></ul><p>它最有价值的地方，从来不是“多账号轮询”这几个字。</p><p>而是你开始意识到：<strong>真正决定效率上限的，不只是模型本身，而是你有没有把模型能力组织成一个稳定、可复用、可切换的系统。</strong></p><h2 id="参考链接"><a href="#参考链接" class="headerlink" title="参考链接"></a>参考链接</h2><ul><li>原帖：<a href="https://x.com/eternityspring/status/2045347538278990321">https://x.com/eternityspring/status/2045347538278990321</a></li><li>补充说明帖：<a href="https://x.com/eternityspring/status/2045347710606426448">https://x.com/eternityspring/status/2045347710606426448</a></li></ul>]]>
@@ -362,25 +380,6 @@
     <published>2026-04-18T00:00:00.000Z</published>
     <summary>看完一条关于“3 分钟搭本地 GPT 代理池”的帖子后，我更在意的不是教程本身，而是它背后那种把零散模型入口重新组织成可用能力的思路。</summary>
     <title>本地 GPT 代理池：它真正有价值的，不是“多账号轮询”</title>
-    <updated>2026-12-07T07:26:09.540Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>Ervin Zhang</name>
-    </author>
-    <category term="技术" scheme="https://ervinsae.github.io/categories/%E6%8A%80%E6%9C%AF/"/>
-    <category term="AI" scheme="https://ervinsae.github.io/tags/AI/"/>
-    <category term="OpenClaw" scheme="https://ervinsae.github.io/tags/OpenClaw/"/>
-    <category term="Agent" scheme="https://ervinsae.github.io/tags/Agent/"/>
-    <category term="Hermes" scheme="https://ervinsae.github.io/tags/Hermes/"/>
-    <content>
-      <![CDATA[<p>看完这篇对比 OpenClaw 和 Hermes 的文章，我的结论很简单：<strong>如果你还在问“谁替代谁”，大概率是把它们放错了维度。</strong></p><p>它们确实都属于通用 Agent，也都在做 Skills、Memory、聊天入口、工具调用这些事。但真正的区别，不在功能清单，而在系统的厚度长在哪一层：<strong>OpenClaw 更偏入口、控制面和真实世界接入；Hermes 更偏执行循环、经验沉淀和跨任务复用。</strong></p><h2 id="为什么它们看起来很像"><a href="#为什么它们看起来很像" class="headerlink" title="为什么它们看起来很像"></a>为什么它们看起来很像</h2><p>表面上看，OpenClaw 和 Hermes 都能接聊天渠道、都能跑工具、都能保存记忆、都能通过技能扩展能力，所以很容易被当成“同类竞品”。</p><p>但这种比较方式有个问题：它只看到了“都能做什么”，没看到“主要在解决什么”。</p><p>对 Agent 系统来说，这两个问题不是一回事。一个系统可以把入口、消息路由、设备接入和权限治理做得很好，但不一定擅长把经验沉淀成可复用能力；另一个系统可以在长任务、技能复用和会话检索上做得很强，但不一定在多渠道接入和控制面上最顺手。</p><!--more--><h2 id="真正的差别：一个管入口，一个管经验"><a href="#真正的差别：一个管入口，一个管经验" class="headerlink" title="真正的差别：一个管入口，一个管经验"></a>真正的差别：一个管入口，一个管经验</h2><p>我更认同原文里最核心的判断：</p><ul><li><strong>OpenClaw 的重点，是把 Agent 接进真实世界</strong></li><li><strong>Hermes 的重点，是让 Agent 把做过的事留下来</strong></li></ul><p>换句话说，OpenClaw 更像一个本地优先的 Agent Gateway。</p><p>它关心的是：</p><ul><li>你从哪里跟 Agent 说话</li><li>消息怎么路由到正确会话</li><li>多渠道、多设备、群聊&#x2F;私聊怎么治理</li><li>权限、配对、工作区边界怎么控住</li></ul><p>而 Hermes 更像一个学习型 Agent Runtime。</p><p>它关心的是：</p><ul><li>Agent 做完复杂任务后，经验会不会消失</li><li>某条成功路径能不能被沉淀成 skill</li><li>下次做类似任务时，能不能少试错、少重来</li><li>会话记录、搜索、用户模型能不能形成闭环</li></ul><p>这也是为什么我不太喜欢把它们简单理解成“两个长得差不多的 Agent 框架”。</p><p><strong>OpenClaw 更强的地方，是让 Agent 进入日常使用场景；Hermes 更强的地方，是让 Agent 在长期任务里越用越熟。</strong></p><h2 id="用一张表说清楚"><a href="#用一张表说清楚" class="headerlink" title="用一张表说清楚"></a>用一张表说清楚</h2><table><thead><tr><th>维度</th><th>OpenClaw</th><th>Hermes</th></tr></thead><tbody><tr><td>核心重心</td><td>入口、控制面、渠道、设备、权限</td><td>执行循环、skills、经验沉淀、会话搜索</td></tr><tr><td>更像什么</td><td>本地优先的 Agent Gateway</td><td>学习型 Agent Runtime</td></tr><tr><td>主要价值</td><td>让 Agent 稳定接入真实世界</td><td>让 Agent 从任务中持续积累经验</td></tr><tr><td>更适合</td><td>多渠道个人助理、设备联动、聊天入口治理</td><td>长任务、重复性研究、复杂工作流复用</td></tr><tr><td>主要担心点</td><td>入口多、生态开放，治理和安全边界更重要</td><td>自动沉淀很强，但经验也需要持续修剪</td></tr></tbody></table><p>如果只想抓住一句话，那就是：</p><blockquote><p><strong>OpenClaw 解决“怎么把 Agent 放进世界里”，Hermes 解决“怎么让 Agent 不要每次都像第一天上班”。</strong></p></blockquote><h2 id="我自己的判断"><a href="#我自己的判断" class="headerlink" title="我自己的判断"></a>我自己的判断</h2><p>原文把两者放在一起对比，是有价值的。因为它提醒我们，通用 Agent 的竞争，已经不只是“能不能调工具”“能不能接模型”这么初级了。</p><p>更重要的问题开始变成：</p><ul><li>能不能接入真实入口</li><li>能不能治理权限和风险</li><li>能不能让复杂任务留下经验</li><li>能不能让下一次执行成本更低</li></ul><p>这也是我最认同这篇文章的地方。</p><p>很多人一看到 Hermes 的“自我改进”和 procedural memory，会立刻觉得它更先进；但如果你真的想把 Agent 放进日常环境里，OpenClaw 这类控制面能力又很难跳过。反过来也一样：如果一个 Agent 入口很多、渠道很全，但每次复杂任务都要从零开始，那用久了也会觉得累。</p><p>所以更合理的理解不是“二选一”，而是先问自己：<strong>你现在缺的到底是入口，还是经验。</strong></p><ul><li>如果你更在意多渠道接入、设备联动、聊天入口治理，OpenClaw 更自然</li><li>如果你更在意长任务执行、经验复用、重复性工作流优化，Hermes 更值得试</li><li>如果你想要的是完整形态，长期看两类能力都少不了</li></ul><h2 id="最后一句"><a href="#最后一句" class="headerlink" title="最后一句"></a>最后一句</h2><p>这篇文章最值得看的地方，不是替谁站队，而是把一个常被混在一起的问题拆开了：</p><p><strong>通用 Agent 的差异，不只在模型、不只在工具，而在它把系统厚度压在哪一层。</strong></p><p>这个判断，比单纯比较“谁功能更多”更有参考价值。</p><h2 id="引用地址"><a href="#引用地址" class="headerlink" title="引用地址"></a>引用地址</h2><p>原文链接：<br><a href="https://mp.weixin.qq.com/s/oKuSgz5CP4aPOjt_o2Vi8g">https://mp.weixin.qq.com/s/oKuSgz5CP4aPOjt_o2Vi8g</a></p>]]>
-    </content>
-    <id>https://ervinsae.github.io/2026/04/14/2026-04-14-openclaw-vs-hermes-not-same-layer/</id>
-    <link href="https://ervinsae.github.io/2026/04/14/2026-04-14-openclaw-vs-hermes-not-same-layer/"/>
-    <published>2026-04-14T00:00:00.000Z</published>
-    <summary>看完一篇对比 OpenClaw 和 Hermes 的文章后，我的结论很简单：它们都属于通用 Agent，但一个更偏入口与控制面，一个更偏执行循环与经验沉淀。</summary>
-    <title>OpenClaw vs Hermes：两个通用 Agent，重点不在同一层</title>
-    <updated>2026-12-07T07:26:09.540Z</updated>
+    <updated>2026-12-19T08:19:00.828Z</updated>
   </entry>
 </feed>

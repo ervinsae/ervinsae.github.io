@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css?v=b9a12150154f">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"ervinsae.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":false,"version":"8.29.0","exturl":false,"sidebar":{"position":"right","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="读 Elad Gil 对 2027 年的预测，想起一次博客发布。文章写完了，两个站点却只有一个能看到。AI 省下的时间，究竟去了哪里？">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 快了十倍，为什么上线还得等？">
+<meta property="og:url" content="https://ervinsae.github.io/2026/12/19/2026-12-19-elad-gil-ai-10x-2027/index.html">
+<meta property="og:site_name" content="Ervin">
+<meta property="og:description" content="读 Elad Gil 对 2027 年的预测，想起一次博客发布。文章写完了，两个站点却只有一个能看到。AI 省下的时间，究竟去了哪里？">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-19T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-19T08:19:00.829Z">
+<meta property="article:author" content="Ervin Zhang">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="AI Agent">
+<meta property="article:tag" content="工程效率">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://ervinsae.github.io/2026/12/19/2026-12-19-elad-gil-ai-10x-2027/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://ervinsae.github.io/2026/12/19/2026-12-19-elad-gil-ai-10x-2027/","path":"2026/12/19/2026-12-19-elad-gil-ai-10x-2027/","title":"AI 快了十倍，为什么上线还得等？"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>AI 快了十倍，为什么上线还得等？ | Ervin</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+  <script src="/js/third-party/fancybox.js" defer></script>
+
+
+
+  
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Ervin" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Ervin</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">真正的强者是认清了生活的本质，并且去热爱他的人。</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%90%8C%E4%B8%80%E4%B8%AA%E6%A8%A1%E5%9E%8B%EF%BC%8C%E4%B8%A4%E7%A7%8D%E8%BF%9B%E5%BA%A6"><span class="nav-number">1.</span> <span class="nav-text">同一个模型，两种进度</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E7%A8%BF%E5%BF%AB%E5%8D%81%E5%80%8D%EF%BC%8C%E5%8F%91%E6%96%87%E8%83%BD%E5%BF%AB%E5%A4%9A%E5%B0%91"><span class="nav-number">2.</span> <span class="nav-text">写稿快十倍，发文能快多少</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%A4%9A%E5%87%A0%E4%B8%AA-Agent%EF%BC%8C%E8%83%BD%E4%B8%8D%E8%83%BD%E6%97%A9%E7%82%B9%E5%8F%91%E7%8E%B0%E9%97%AE%E9%A2%98"><span class="nav-number">3.</span> <span class="nav-text">多几个 Agent，能不能早点发现问题</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%A6%82%E6%9E%9C%E7%94%B1-AI-%E6%9D%A5%E6%8C%91%E5%B7%A5%E5%85%B7"><span class="nav-number">4.</span> <span class="nav-text">如果由 AI 来挑工具</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%8B%E6%AC%A1%E5%8F%91%E6%96%87%EF%BC%8C%E8%AE%B0%E4%B8%80%E4%B8%8B%E4%B8%AD%E9%80%94%E5%9B%9E%E6%9D%A5%E8%BF%87%E5%87%A0%E6%AC%A1"><span class="nav-number">5.</span> <span class="nav-text">下次发文，记一下中途回来过几次</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="Ervin Zhang"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">Ervin Zhang</p>
+  <div class="site-description" itemprop="description">stay hungry, stay foolish</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">105</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">4</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">94</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/ervinsae" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;ervinsae" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:ervinsae@gmail.com" title="E-Mail → mailto:ervinsae@gmail.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://x.com/XiuErvin" title="Twitter → https:&#x2F;&#x2F;x.com&#x2F;XiuErvin" rel="noopener me" target="_blank"><i class="fab fa-twitter fa-fw"></i>Twitter</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://ervinsae.github.io/2026/12/19/2026-12-19-elad-gil-ai-10x-2027/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="Ervin Zhang">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Ervin">
+      <meta itemprop="description" content="stay hungry, stay foolish">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="AI 快了十倍，为什么上线还得等？ | Ervin">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          AI 快了十倍，为什么上线还得等？
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-19 00:00:00" itemprop="dateCreated datePublished" datetime="2026-12-19T00:00:00+00:00">2026-12-19</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E6%8A%80%E6%9C%AF/" itemprop="url" rel="index"><span itemprop="name">技术</span></a>
+        </span>
+    </span>
+
+  
+  <div class="post-cover post-cover-detail">
+      <img class="post-cover-image" src="/images/covers/elad-gil-ai-10x-2027.webp" alt="AI 快了十倍，为什么上线还得等？" itemprop="image">
+  </div>
+
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-word"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>2k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>2 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>有一次发完博客，我打开 Vercel，新文章已经在首页了。再打开 GitHub Pages，排在第一位的还是上一篇。</p>
+<p>这两个站点用的是同一份静态文件。要是只看了第一个网址，我大概就关掉电脑了。</p>
+<p>读到 Elad Gil 对 2027 年的预测时，我又想起了这件小事。他在标题里用了“十倍”这个很醒目的数字。拿发博客来说，从敲下第一个字到读者看到文章，这段时间里，到底哪一步能快十倍？</p>
+<!--more-->
+
+<h2 id="同一个模型，两种进度"><a href="#同一个模型，两种进度" class="headerlink" title="同一个模型，两种进度"></a>同一个模型，两种进度</h2><p>Elad Gil 在 12 月 17 日发表了<a target="_blank" rel="noopener" href="https://blog.eladgil.com/p/ai-10x-in-2027">《AI 10X in 2027》</a>。<a target="_blank" rel="noopener" href="https://www.hubwiz.com/blog/elad-gil-ai-10x-acceleration-2027/">Hubwiz 的中文编译版</a>把他对不同领域的预测放在了一起。他在开头就提醒读者，这些预测可能有不少会落空。</p>
+<p>Gil 想象中的 2027 年，有些行业会突然觉得 AI 好用了。他把这种变化比作一条条先平缓、再陡升的 S 曲线。不同的行业，会在不同的时间点走到陡坡上。标题里的“十倍”说的是他对这种变化速度的预期，放到每个人的工时表上，得另算一笔账。</p>
+<p>他认为，模型能力增长得很快，人们对这些能力的了解落后了一截，把它们用进日常工作还要再晚一些。他把前一段距离叫作理解上的差距，后一段叫作部署上的差距。</p>
+<p>举个例子。一个开发者上次试用 AI 时，它连项目都跑不起来。半年后，工具已经能自己复现问题、改代码、执行测试了，他还只用它解释报错。换一道以前做不出来的题再试一次，他就有机会更新自己的判断。</p>
+<p>另一位开发者每天都在用它改代码。可一到发版，他仍然要找人确认测的是哪个安装包，翻聊天记录找验收结论，再问一句能不能发。这些信息散在几个人手里。把模型换成更新的版本，它也没法凭空知道大家最后同意的是哪一版。</p>
+<p>两个人都可能觉得 AI 没帮自己省多少时间。对第一个人来说，值得花半小时重试一下老问题。对第二个人来说，更有用的是把验收结论和对应的安装包放在一起。</p>
+<h2 id="写稿快十倍，发文能快多少"><a href="#写稿快十倍，发文能快多少" class="headerlink" title="写稿快十倍，发文能快多少"></a>写稿快十倍，发文能快多少</h2><p>假设一篇短文从动笔到上线要 60 分钟，写初稿花 30 分钟，核对出处、校稿、处理配图和检查线上页面再花 30 分钟。为了方便算账，先假定这些事依次做。</p>
+<p>现在 AI 用 3 分钟写完初稿。写稿快了十倍，读者等了 33 分钟。就算再换一个模型，能在一瞬间交出稿子，最多也只能再省 3 分钟。</p>
+<p>可要是原来那 30 分钟里，有 10 分钟花在逐个打开页面、确认图片有没有加载、检查首页链接能不能点进去呢？</p>
+<p>这时候，写一个检查脚本，可能比继续调提示词划算。至于原作者说的是预测还是事实，中文转述有没有把“可能”写成“一定”，省下来的时间正好可以拿来仔细读一遍原文。</p>
+<h2 id="多几个-Agent，能不能早点发现问题"><a href="#多几个-Agent，能不能早点发现问题" class="headerlink" title="多几个 Agent，能不能早点发现问题"></a>多几个 Agent，能不能早点发现问题</h2><p>Gil 看好的一种变化，是让多个 AI 智能体（Agent）一起工作。他还专门吐槽了一下英文里常用的 swarm。这个词直译过来叫“蜂群”。用户想找几个帮手，一听这个名字，脑子里先冒出一窝黄蜂。</p>
+<p>真要给这个博客找几个帮手，我会先翻出上次升级主题时的截图。</p>
+<p>当时已经把主题从 Muse 切到了 Mist，页面上却还是熟悉的黑底站名，菜单也排在正中。查看网页源码，里面明明写着 Mist。两个版本都引用了同一个 <code>/css/main.css</code>，浏览器有可能继续用缓存里的旧样式。后来构建时给样式表地址加上了根据文件内容生成的版本号，样式一改，地址也会跟着变。</p>
+<p>如果让三个 Agent 分别去读配置、查构建日志、看网页源码，它们完全可能给出一致的结论，主题已经切换成功。那张截图上的问题，谁也没看到。</p>
+<p>这和开头两个站点更新不同步，是两件事。前一次要分别打开两个站点。这一次还得看浏览器到底加载了哪份样式，以及页面最后长什么样。</p>
+<p><strong>要再加一个 Agent，我会让它打开浏览器，看看读者看到的页面。</strong></p>
+<h2 id="如果由-AI-来挑工具"><a href="#如果由-AI-来挑工具" class="headerlink" title="如果由 AI 来挑工具"></a>如果由 AI 来挑工具</h2><p>Gil 还有一个挺有意思的预测。以后替我们挑选数据库、安排旅行的，可能越来越多地是 Agent。这么一来，设计工具时，还得考虑它会怎么选。</p>
+<p>假如有两个发布工具。一个做了很漂亮的进度页，最后亮起一盏绿灯。另一个只返回一小段文字，里面写了目标版本、每个站点的网址、当前在线的版本和部署状态。</p>
+<p>站在电脑前偶尔发一篇文章，绿灯很直观。把检查交给 Agent，第二个工具就方便多了。它能分清哪个站点还在更新，知道下一次该去查哪里。即使半路停下来，换个人接手，也不用从头再查一遍。</p>
+<p>这倒给做产品的人提了一个很具体的问题。用户一眼就能看懂页面上的绿灯，替他办事的程序能说清楚，究竟是哪件事成功了吗？</p>
+<h2 id="下次发文，记一下中途回来过几次"><a href="#下次发文，记一下中途回来过几次" class="headerlink" title="下次发文，记一下中途回来过几次"></a>下次发文，记一下中途回来过几次</h2><p>之前写<a href="/2026/05/20/2026-05-20-ai-engineering-workflow/">《AI 工程化》</a>时，我把软件开发从需求到上线逐段拆开，看 AI 能在哪些环节帮上忙。现在再看，还想在相邻的两步之间记一笔。</p>
+<p>比如发这篇文章，从提交到两个网址都能打开，可能仍然要等几分钟。如果中间得回来刷新五次，最后发现封面路径写错了，那几分钟就一直惦记着这件事。如果可以关掉页面去做别的，只有某个站点迟迟没更新时才收到一条带着网址和版本号的提醒，同样几分钟，感受就很不一样。</p>
+<p>所以，到了 2027 年再回头看这篇预测，除了算一算一篇文章多久能发出去，还有个数值得记下来。<strong>从定稿到读者看到文章，中间有几次非得我回来一趟？</strong></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/AI/" rel="tag"># AI</a>
+              <a href="/tags/%E5%B7%A5%E7%A8%8B%E6%95%88%E7%8E%87/" rel="tag"># 工程效率</a>
+              <a href="/tags/AI-Agent/" rel="tag"># AI Agent</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/07/2026-12-07-claude-code-review-bilingual/" rel="prev" title="Claude Code 团队如何做代码审查（中英对照）">
+                  <i class="fa fa-angle-left"></i> Claude Code 团队如何做代码审查（中英对照）
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Ervin Zhang</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+      <span>站点总字数：</span>
+    <span title="站点总字数">307k</span>
+  </span>
+</div>
+<div class="busuanzi-count">
+    <span class="post-meta-item" id="busuanzi_container_site_uv">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="总访客量">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+<script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"debug":false,"model":{"jsonPath":"/live2dw/assets/tororo.model.json"},"display":{"position":"left","width":180,"height":360},"mobile":{"show":false,"scale":0.5},"log":false});</script></body>
+</html>
